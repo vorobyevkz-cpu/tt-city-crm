@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f4f1ea;color:#1c1b18;font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+</style>
+</helmet>
+
+<div style="position:relative">
+
+<header style="max-width:1140px;margin:0 auto;padding:58px 32px 26px">
+<div style="display:flex;align-items:center;gap:13px;margin-bottom:26px">
+<img src="assets/logo-gold.png" alt="TT" style="width:40px;height:40px;object-fit:contain"/>
+<div style="font-weight:800;font-size:15px;letter-spacing:-.01em">TT INVEST<span style="color:#a9a08e;font-weight:600"> · ЖК TT CITY</span></div>
+<div style="margin-left:auto;display:flex;gap:8px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3f8a5b;border:1px solid #bfe0cb;border-radius:30px;padding:7px 14px;background:#eef7f1">{{ doneN }} готово</div>
+<div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9854c;border:1px solid #e3d4ad;border-radius:30px;padding:7px 14px;background:#fbf6ec">{{ planN }} новых</div>
+</div>
+</div>
+<div style="color:#a9854c;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px">Дорожная карта · обновлено</div>
+<h1 style="font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0 0 16px;max-width:880px">Что уже есть и какие бусты дальше</h1>
+<p style="font-size:18px;color:#6f6a5e;max-width:720px;margin:0">Слева — то, что в системе уже работает. Правее — новые доработки, расставленные по приоритету. Зелёные забираем в первую очередь.</p>
+</header>
+
+<section style="max-width:1140px;margin:0 auto;padding:6px 32px 16px">
+<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8a8273">
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#dff0e4;color:#2f8050">ГОТОВО</span> уже в системе</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#f3e6c8;color:#9a7320">P1</span> делаем первым</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#e6eafb;color:#5566b5">P2</span> следом</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#eee9df;color:#8a8273">P3</span> позже</span>
+</div>
+</section>
+
+<section style="max-width:1140px;margin:0 auto;padding:18px 32px 80px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+<div style="margin-top:34px">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px">
+<div style="font-size:22px;font-weight:800;color:#a9854c;letter-spacing:-.02em">{{ g.no }}</div>
+<h3 style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0">{{ g.title }}</h3>
+<div style="flex:1;height:1px;background:#e4ddd0"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px">
+<sc-for list="{{ g.items }}" as="b" hint-placeholder-count="6">
+<div style="background:{{ b.cardBg }};border:1px solid {{ b.bd }};border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div style="flex:none;width:22px;height:22px;border-radius:7px;background:{{ b.dotBg }};display:flex;align-items:center;justify-content:center;margin-top:1px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ b.dotInk }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ b.dotIcon }}"></path></svg></div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between">
+<div style="font-size:15px;font-weight:700;color:#1c1b18;letter-spacing:-.01em">{{ b.t }}</div>
+<span style="flex:none;font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:{{ b.tagBg }};color:{{ b.tagFg }}">{{ b.tag }}</span>
+</div>
+<div style="font-size:13px;color:#8a8273;margin-top:5px;line-height:1.45">{{ b.d }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="max-width:1140px;margin:0 auto;padding:0 32px 90px">
+<div style="background:linear-gradient(135deg,#1c1b18,#2a2820);border-radius:20px;padding:34px;color:#ece7dd">
+<div style="color:#d8bd86;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px">Что предлагаю делать первым</div>
+<h2 style="font-size:25px;font-weight:800;letter-spacing:-.02em;margin:0 0 16px;color:#fff">Спринт «рабочая площадка отдела»</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<sc-for list="{{ sprint }}" as="s" hint-placeholder-count="4">
+<div style="background:#232118;border:1px solid #34322c;border-radius:13px;padding:15px 17px">
+<div style="font-size:14px;font-weight:700;color:#fff">{{ s.t }}</div>
+<div style="font-size:12.5px;color:#a39a86;margin-top:4px;line-height:1.45">{{ s.d }}</div>
+</div>
+</sc-for>
+</div>
+<p style="font-size:13.5px;color:#9a917c;margin:18px 0 0">Скажи «го» — и забираю верхний приоритет в работу. Можно по одному или пачкой.</p>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const DONE='done';
+    const raw=[
+      ['01','Продажи и финансы',[
+        ['Массовое изменение цен','Поднять прайс на N% по типу/этажу/блоку за раз, с предпросмотром','P1'],
+        ['Печать и экспорт отчётов','Любой отчёт в PDF/Excel — для руководителя и собственника','P1'],
+        ['Сводка для собственника','Один экран: выручка, остатки, темп, прогноз закрытия дома','P1'],
+        ['Акции и спецпредложения','Скидка на пул квартир на срок, авто-возврат цены','P2'],
+        ['Сверка платежей с банком','Загрузка выписки Halyk/Otbasy → авто-отметка оплат','P2'],
+        ['Кассовый план','Прогноз поступлений по месяцам из графиков рассрочки','P2'],
+        ['Ипотечный калькулятор','Подбор банка и платежа прямо в карточке сделки','P3']
+      ]],
+      ['02','Сделки и клиенты',[
+        ['Передача сделки','Переназначить менеджера при отпуске/увольнении, с историей','P1'],
+        ['Причины отказа + аналитика','Почему теряем сделки — справочник и отчёт','P1'],
+        ['Дубли клиентов','Предупреждение, если телефон уже есть в базе','P1'],
+        ['Карточка квартиры в сделке','Прямо из сделки видеть план и инсоляцию объекта','P2'],
+        ['Созаёмщики и семья','Несколько контактов на одну сделку (ипотека)','P2'],
+        ['Лента по клиенту','Все звонки, письма, переписка в одной хронологии','P2'],
+        ['NPS после сделки','Опрос довольности и сбор отзывов','P3']
+      ]],
+      ['03','Команда и контроль',[
+        ['Планы продаж и факт','Цель на менеджера/отдел, прогресс в реальном времени','P1'],
+        ['Лидерборд','Рейтинг менеджеров: сделки, выручка, активность','P2'],
+        ['Расчёт бонусов','Авто-начисление % с закрытых сделок','P2'],
+        ['Контроль активности','Звонки, показы, задачи за день по каждому','P2'],
+        ['Двойной контроль скидок','Скидку выше N% утверждает РОП','P2'],
+        ['База знаний','Скрипты, регламенты, ответы на возражения внутри CRM','P3']
+      ]],
+      ['04','Документы и стройка',[
+        ['Печать пакета документов','ПДКП + график + приложения одной кнопкой','P1'],
+        ['Статусы подписания','Отправлен / на подписи / подписан по каждому договору','P2'],
+        ['ЭЦП (NCALayer)','Онлайн-подпись договоров для Казахстана','P2'],
+        ['Прогресс стройки','Фото-отчёты по блокам — видно менеджеру и клиенту','P2'],
+        ['Личный кабинет покупателя','График, документы, статус своей квартиры','P3'],
+        ['Акт приёма-передачи','Выдача ключей с фото-фиксацией','P3']
+      ]],
+      ['05','Платформа и связь',[
+        ['Общий сервер','Одна база на отдел с разных компьютеров — главный шаг','P1'],
+        ['WUZZAP-шлюз вживую','Поднять шлюз → реальный QR и переписка','P1'],
+        ['Телефония','Звонок из карточки, запись, карточка при входящем','P2'],
+        ['Авто-захват лидов','Instagram, Krisha, сайт → заявка сразу в воронку','P2'],
+        ['Уведомления в Telegram','Новый лид / платёж / бронь — руководителю в бот','P2'],
+        ['Резервное копирование','Авто-бэкап базы по расписанию на сервере','P2']
+      ]]
+    ];
+    const tagMeta={done:['Готово','#dff0e4','#2f8050'],P1:['P1','#f3e6c8','#9a7320'],P2:['P2','#e6eafb','#5566b5'],P3:['P3','#eee9df','#8a8273']};
+    let n=0,doneN=0,planN=0;
+    const groups=raw.map(gr=>({no:gr[0],title:gr[1],items:gr[2].map(it=>{n++;const tg=it[2];const done=tg===DONE;if(done)doneN++;else planN++;const m=tagMeta[tg];
+      return {n:String(n).padStart(2,'0'),t:it[0],d:it[1],tag:m[0],tagBg:m[1],tagFg:m[2],
+        cardBg:done?'#f6faf7':'#fff',bd:done?'#cfe8d8':(tg==='P1'?'#ecdcbb':'#ebe5da'),
+        dotBg:done?'#dff0e4':'#f5efe3',dotInk:done?'#2f8050':'#c8a468',dotIcon:done?'M20 6L9 17l-5-5':'M12 5v14M5 12h14'};})}));
+    const sprint=[
+      {t:'Общий сервер',d:'Менеджеры, РОП и бухгалтер в одной базе с любого компьютера'},
+      {t:'Массовое изменение цен',d:'Поднять прайс по типу/этажу за один заход'},
+      {t:'Передача сделки',d:'Переназначение менеджера без потери истории'},
+      {t:'Печать отчётов и пакета документов',d:'PDF/Excel для руководителя, договоры пачкой'}
+    ];
+    return {groups,doneN,planN,sprint};
+  }
+}
+</script>
+</body>
+</html>

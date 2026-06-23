@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f4f1ea;color:#1c1b18;font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+code,pre{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+</style>
+</helmet>
+
+<div style="position:relative">
+
+<header style="max-width:840px;margin:0 auto;padding:58px 32px 24px">
+<div style="display:flex;align-items:center;gap:13px;margin-bottom:26px">
+<img src="assets/logo-gold.png" alt="TT" style="width:38px;height:38px;object-fit:contain"/>
+<div style="font-weight:800;font-size:14px;letter-spacing:-.01em">TT CITY CRM</div>
+<div style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3f8a5b;border:1px solid #bfe0cb;border-radius:30px;padding:7px 14px;background:#eef7f1">~30 минут · 1 раз</div>
+</div>
+<div style="color:#a9854c;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px">Инструкция</div>
+<h1 style="font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px">Подключаем WUZZAP к CRM</h1>
+<p style="font-size:17px;color:#6f6a5e;max-width:620px;margin:0">Чтобы появился QR и пошла реальная переписка, нужно один раз поднять свой шлюз на сервере. Дальше всё работает само. Делается по шагам ниже — даже без программиста.</p>
+</header>
+
+<section style="max-width:840px;margin:0 auto;padding:8px 32px 30px">
+<div style="background:#fff;border:1px solid #ebe5da;border-radius:16px;padding:20px 24px">
+<div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9854c;margin-bottom:12px">Как это устроено за минуту</div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#3a362e">
+<div style="background:#f7f3ec;border-radius:10px;padding:10px 14px;font-weight:600">📱 Телефон-номер компании</div>
+<span style="color:#c8a468;font-weight:800">→</span>
+<div style="background:#eef7f1;border:1px solid #cfe8d8;border-radius:10px;padding:10px 14px;font-weight:700;color:#2f8050">🖥 Ваш шлюз на сервере</div>
+<span style="color:#c8a468;font-weight:800">→</span>
+<div style="background:#faf4e8;border:1px solid #ecdcbb;border-radius:10px;padding:10px 14px;font-weight:700;color:#a9854c">CRM TT CITY</div>
+</div>
+<p style="font-size:13px;color:#8a8273;margin:14px 0 0">Шлюз — маленькая программа. Она показывает QR, ловит входящие и шлёт исходящие. Номер привязывается один раз сканированием, как в WhatsApp Web.</p>
+</div>
+</section>
+
+<section style="max-width:840px;margin:0 auto;padding:10px 32px 70px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+<div style="display:flex;gap:20px;margin-top:26px">
+<div style="flex:none;display:flex;flex-direction:column;align-items:center">
+<div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#c8a468,#a9854c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex:none">{{ s.n }}</div>
+<div style="flex:1;width:2px;background:#e4ddd0;margin-top:6px"></div>
+</div>
+<div style="flex:1;min-width:0;padding-bottom:8px">
+<h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin:6px 0 6px">{{ s.title }}</h3>
+<p style="font-size:14.5px;color:#6f6a5e;margin:0 0 12px">{{ s.desc }}</p>
+<sc-if value="{{ s.hasCode }}" hint-placeholder-val="{{ false }}">
+<div style="background:#1c1b18;border-radius:13px;padding:16px 18px;overflow-x:auto"><pre style="margin:0;color:#ece7dd;font-size:13px;line-height:1.7">{{ s.code }}</pre></div>
+</sc-if>
+<sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;background:#faf8f3;border:1px solid #efe6d2;border-radius:11px;padding:12px 15px;font-size:13px;color:#7a6f4e;line-height:1.55">{{ s.note }}</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="max-width:840px;margin:0 auto;padding:0 32px 60px">
+<div style="background:#fff;border:1px solid #f0d2cc;border-radius:16px;padding:22px 26px">
+<div style="font-size:13px;font-weight:700;color:#c2543f;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">Чтобы номер не забанили</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+<sc-for list="{{ safety }}" as="x" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#3a362e"><span style="color:#c2543f;flex:none;font-weight:800">•</span><span>{{ x }}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:840px;margin:0 auto;padding:0 32px 90px">
+<div style="background:linear-gradient(135deg,#1c1b18,#2a2820);border-radius:20px;padding:34px;color:#ece7dd">
+<div style="color:#d8bd86;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px">Итог</div>
+<h2 style="font-size:25px;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;color:#fff">После этих шагов</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfc7b4"><span style="color:#7bc99a;flex:none;font-weight:800">✓</span><span>{{ r }}</span></div>
+</sc-for>
+</div>
+<p style="font-size:13.5px;color:#9a917c;margin:18px 0 0">Полный код шлюза и серверная схема — в папке <b style="color:#d8bd86">server/</b> проекта (<code style="color:#e6c77e">wuzzap-gateway.md</code>, <code style="color:#e6c77e">crm-server.js</code>, <code style="color:#e6c77e">schema.sql</code>). Передайте их разработчику или хостинг-специалисту — этого достаточно.</p>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const steps=[
+      {n:'1',title:'Взять сервер (VPS)',desc:'Любой VPS на Linux Ubuntu. Подойдёт самый дешёвый тариф (~5 000 ₸/мес). Где взять: ps.kz, hoster.kz, ucloud.kz, либо Timeweb/Hetzner. При заказе выбрать Ubuntu 22.04. На почту придут IP-адрес, логин root и пароль.',hasCode:false,hasNote:true,note:'Можно и старый офисный компьютер с Ubuntu — но VPS надёжнее: не выключится и доступен из любой точки.'},
+      {n:'2',title:'Зайти на сервер и поставить Node.js',desc:'Подключиться по SSH (Terminal на Mac, или приложение Termius/PuTTY на Windows) под выданным логином, затем выполнить команды установки Node.js:',hasCode:true,code:'ssh root@ВАШ_IP\n\n# поставить Node.js 20\ncurl -fsSL https://deb.nodesource.com/setup_20.x | bash -\napt-get install -y nodejs git',hasNote:false},
+      {n:'3',title:'Создать шлюз и установить зависимости',desc:'Создаём папку, кладём в неё файл gateway.js (его полный код — в server/wuzzap-gateway.md) и ставим библиотеки:',hasCode:true,code:'mkdir tt-wuzzap && cd tt-wuzzap\nnpm init -y\nnpm i @whiskeysockets/baileys @hapi/boom express qrcode\n\n# создать gateway.js (вставить код из server/wuzzap-gateway.md)\nnano gateway.js   # вставить, Ctrl+O, Enter, Ctrl+X',hasNote:true,note:'В файле gateway.js поменяйте строку API_TOKEN на свой секретный ключ — любой набор букв и цифр. Он же вводится в CRM.'},
+      {n:'4',title:'Запустить шлюз',desc:'Запускаем — он начнёт работать на порту 3001. Чтобы не отключался после закрытия терминала, ставим менеджер процессов pm2:',hasCode:true,code:'npm i -g pm2\npm2 start gateway.js --name wuzzap\npm2 save && pm2 startup    # автозапуск при перезагрузке',hasNote:false},
+      {n:'5',title:'Открыть доступ по HTTPS',desc:'Чтобы CRM могла достучаться, шлюзу нужен адрес с https. Проще всего — Caddy: он сам получает бесплатный сертификат. Привяжите поддомен (напр. wuzzap.вашдомен.kz) к IP сервера и запустите:',hasCode:true,code:'apt install -y caddy\n# в /etc/caddy/Caddyfile:\n#   wuzzap.вашдомен.kz {\n#     reverse_proxy localhost:3001\n#   }\nsystemctl restart caddy',hasNote:true,note:'Нет своего домена? Можно временно открыть порт напрямую (http://IP:3001), но для постоянной работы лучше домен + https.'},
+      {n:'6',title:'Подключить в CRM и отсканировать QR',desc:'Откройте CRM → раздел WUZZAP → «Подключить WUZZAP». Впишите адрес (https://wuzzap.вашдомен.kz) и тот самый токен. Нажмите «Сохранить и подключить» — появится QR. Откройте на телефоне WUZZAP → Связанные устройства → Сканировать. Готово.',hasCode:false,hasNote:true,note:'QR живёт ~20 секунд и обновляется. Если не успели — просто подождите, CRM подтянет новый автоматически.'}
+    ];
+    const safety=['Пауза 3–8 секунд между сообщениями, не слать пачками','Не рассылать холодную базу с нового номера — сначала «прогреть»','Отвечать в первую очередь тем, кто написал сам','Отдельный номер под рассылки, отдельный — под личную переписку'];
+    const results=['В CRM появляется живой QR для привязки номера','Входящие сообщения падают в инбокс автоматически','Менеджеры отвечают клиентам прямо из CRM','Из чата — лид и сделка в один клик','Вся переписка хранится в карточке клиента'];
+    return {steps,safety,results};
+  }
+}
+</script>
+</body>
+</html>

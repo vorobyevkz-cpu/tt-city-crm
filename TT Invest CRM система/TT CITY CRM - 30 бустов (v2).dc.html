@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f4f1ea;color:#1c1b18;font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+</style>
+</helmet>
+
+<div style="position:relative">
+
+<header style="max-width:1140px;margin:0 auto;padding:58px 32px 24px">
+<div style="display:flex;align-items:center;gap:13px;margin-bottom:26px">
+<img src="assets/logo-gold.png" alt="TT" style="width:40px;height:40px;object-fit:contain"/>
+<div style="font-weight:800;font-size:15px;letter-spacing:-.01em">TT INVEST<span style="color:#a9a08e;font-weight:600"> · ЖК TT CITY</span></div>
+<div style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9854c;border:1px solid #e3d4ad;border-radius:30px;padding:7px 14px;background:#fbf6ec">30 новых бустов</div>
+</div>
+<div style="color:#a9854c;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px">Что добавить дальше</div>
+<h1 style="font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0 0 16px;max-width:880px">Следующие 30 бустов CRM</h1>
+<p style="font-size:18px;color:#6f6a5e;max-width:720px;margin:0">Ядро уже работает. Это — что выведет систему на уровень коммерческого продукта для застройщика. Зелёные забираем первыми.</p>
+</header>
+
+<section style="max-width:1140px;margin:0 auto;padding:8px 32px 12px">
+<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8a8273">
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#f3e6c8;color:#9a7320">P1</span> делаем первым</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#e6eafb;color:#5566b5">P2</span> следом</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#eee9df;color:#8a8273">P3</span> позже</span>
+</div>
+</section>
+
+<section style="max-width:1140px;margin:0 auto;padding:16px 32px 80px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+<div style="margin-top:34px">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px">
+<div style="font-size:22px;font-weight:800;color:#a9854c;letter-spacing:-.02em">{{ g.no }}</div>
+<h3 style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0">{{ g.title }}</h3>
+<div style="flex:1;height:1px;background:#e4ddd0"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px">
+<sc-for list="{{ g.items }}" as="b" hint-placeholder-count="6">
+<div style="background:#fff;border:1px solid {{ b.bd }};border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div style="font-size:13px;font-weight:800;color:#cdbf9f;flex:none;padding-top:2px;min-width:24px">{{ b.n }}</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between">
+<div style="font-size:15px;font-weight:700;color:#1c1b18;letter-spacing:-.01em">{{ b.t }}</div>
+<span style="flex:none;font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:{{ b.tagBg }};color:{{ b.tagFg }}">{{ b.tag }}</span>
+</div>
+<div style="font-size:13px;color:#8a8273;margin-top:5px;line-height:1.45">{{ b.d }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="max-width:1140px;margin:0 auto;padding:0 32px 90px">
+<div style="background:linear-gradient(135deg,#1c1b18,#2a2820);border-radius:20px;padding:34px;color:#ece7dd">
+<div style="color:#d8bd86;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px">Рекомендую первым спринтом</div>
+<h2 style="font-size:25px;font-weight:800;letter-spacing:-.02em;margin:0 0 16px;color:#fff">Что даст результат быстрее всего</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<sc-for list="{{ sprint }}" as="s" hint-placeholder-count="4">
+<div style="background:#232118;border:1px solid #34322c;border-radius:13px;padding:15px 17px">
+<div style="font-size:14px;font-weight:700;color:#fff">{{ s.t }}</div>
+<div style="font-size:12.5px;color:#a39a86;margin-top:4px;line-height:1.45">{{ s.d }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const raw=[
+      ['01','Продажи и конверсия',[
+        ['Дубли клиентов','Предупреждение при создании, если телефон уже в базе — не теряем и не задваиваем лиды','P1'],
+        ['Причины отказа + аналитика','Справочник причин потерь и отчёт «почему не купили»','P1'],
+        ['Сравнение квартир','2–3 планировки бок о бок для клиента на показе','P2'],
+        ['Подбор по параметрам','Фильтр: бюджет, комнатность, этаж, вид → список подходящих квартир клиенту','P1'],
+        ['Бронь с депозитом','Связка брони и платежа задатка, чек клиенту','P2'],
+        ['Скоринг лида','Бюджет + срочность + источник → приоритет в работе','P3']
+      ]],
+      ['02','Документы и сделка',[
+        ['Печать пакета документов','ПДКП + график + приложения одной кнопкой','P1'],
+        ['Статусы подписания','Отправлен / на подписи / подписан по каждому договору','P2'],
+        ['ЭЦП (NCALayer)','Онлайн-подпись договоров для Казахстана','P2'],
+        ['Доп. соглашения к сделке','Смена квартиры, рассрочки, цены — с историей','P2'],
+        ['Шаблоны на казахском','Двуязычные договоры в один клик','P3'],
+        ['Электронная подпись клиента','Подпись пальцем на планшете при встрече','P3']
+      ]],
+      ['03','Финансы и оплаты',[
+        ['Kaspi QR / приём оплат','Платёж по сделке внутри CRM, авто-отметка в графике','P1'],
+        ['Сверка выписки банка','Загрузка выписки → авто-отметка пришедших платежей','P1'],
+        ['Авто-пени по просрочке','Начисление штрафа по графику автоматически','P2'],
+        ['Кассовый план','Прогноз поступлений по месяцам из всех рассрочек','P2'],
+        ['Чеки и квитанции','Печать приходного документа на каждый платёж','P2'],
+        ['Возвраты и расторжения','Расчёт суммы к возврату при отказе','P3']
+      ]],
+      ['04','Команда и аналитика',[
+        ['Планы продаж план/факт','Цель на менеджера/отдел, прогресс в реальном времени','P1'],
+        ['Лидерборд','Рейтинг менеджеров: сделки, выручка, активность','P2'],
+        ['Расчёт бонусов','Авто-начисление % с закрытых сделок','P2'],
+        ['Контроль активности','Звонки, показы, задачи за день по каждому','P2'],
+        ['Отчёт для собственника','Один экран: выручка, остатки, темп, прогноз закрытия дома','P1'],
+        ['Сквозная аналитика','Стоимость лида и сделки по каждому источнику (ROI рекламы)','P3']
+      ]],
+      ['05','Связь и автоматизация',[
+        ['WUZZAP-шлюз вживую','Поднять шлюз → реальный QR, переписка и рассылки','P1'],
+        ['Авто-захват лидов','Instagram, Krisha, сайт → заявка сразу в воронку','P1'],
+        ['Авто-распределение лидов','Новый лид сам падает менеджеру по очереди/нагрузке','P2'],
+        ['Шаблоны сообщений','Быстрые ответы: прайс, локация, условия рассрочки','P2'],
+        ['Триггерные напоминания','«Бронь сгорает завтра», «платёж через 3 дня» — авто-сообщение клиенту','P2'],
+        ['Личный кабинет покупателя','График, документы, статус и прогресс стройки его квартиры','P3']
+      ]]
+    ];
+    const tagMeta={P1:['P1','#f3e6c8','#9a7320'],P2:['P2','#e6eafb','#5566b5'],P3:['P3','#eee9df','#8a8273']};
+    let n=0;
+    const groups=raw.map(gr=>({no:gr[0],title:gr[1],items:gr[2].map(it=>{n++;const m=tagMeta[it[2]];
+      return {n:String(n).padStart(2,'0'),t:it[0],d:it[1],tag:m[0],tagBg:m[1],tagFg:m[2],bd:(it[2]==='P1'?'#ecdcbb':'#ebe5da')};})}));
+    const sprint=[
+      {t:'Подбор квартир по параметрам',d:'Менеджер на показе сразу даёт клиенту подходящие варианты'},
+      {t:'Контроль дублей + причины отказа',d:'Чистая база и понимание, где теряем сделки'},
+      {t:'Печать пакета документов',d:'ПДКП + график + приложения одной кнопкой'},
+      {t:'Планы продаж и отчёт собственнику',d:'Руководитель видит факт против цели в реальном времени'}
+    ];
+    return {groups,sprint};
+  }
+}
+</script>
+</body>
+</html>

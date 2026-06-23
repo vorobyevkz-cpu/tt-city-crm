@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f4f1ea;color:#1c1b18;font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+</style>
+</helmet>
+
+<div style="position:relative;overflow:hidden">
+
+<!-- HERO -->
+<header style="position:relative;max-width:1160px;margin:0 auto;padding:62px 32px 36px">
+<div style="display:flex;align-items:center;gap:13px;margin-bottom:28px">
+<img src="assets/logo-gold.png" alt="TT" style="width:40px;height:40px;object-fit:contain"/>
+<div style="font-weight:800;font-size:15px;letter-spacing:-.01em">TT INVEST<span style="color:#a9a08e;font-weight:600"> · ЖК TT CITY</span></div>
+<div style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#3f8a5b;border:1px solid #bfe0cb;border-radius:30px;padding:7px 15px;background:#eef7f1">0 ₸ подписок · всё своё</div>
+</div>
+<div style="color:#a9854c;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px">100 бустов · self-hosted · open-source</div>
+<h1 style="font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0 0 18px;max-width:900px">Своя CRM без вложений в подписки</h1>
+<p style="font-size:18px;color:#6f6a5e;max-width:740px;margin:0 0 30px">100 рабочих бустов на бесплатных и открытых инструментах. WhatsApp, 1С, телефония, ЭЦП, AI — всё разворачивается на своём сервере. Где обычно платят сервису — мы ставим свой движок. Платим только за хостинг (свой VPS).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;max-width:840px">
+<sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+<div style="background:#fff;border:1px solid #ebe5da;border-radius:16px;padding:18px 20px">
+<div style="font-size:23px;font-weight:800;letter-spacing:-.02em;color:#a9854c">{{ st.v }}</div>
+<div style="font-size:12px;color:#8a8273;margin-top:5px;font-weight:600">{{ st.l }}</div>
+</div>
+</sc-for>
+</div>
+</header>
+
+<!-- STACK STRIP -->
+<section style="position:relative;max-width:1160px;margin:0 auto;padding:14px 32px 8px">
+<div style="background:#1c1b18;border-radius:20px;padding:26px 28px;color:#ece7dd">
+<div style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d8bd86;margin-bottom:16px">Стек — всё своё, ноль помесячных платежей</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<sc-for list="{{ stack }}" as="s" hint-placeholder-count="6">
+<div style="border:1px solid #34322c;border-radius:12px;padding:14px 16px;background:#232118">
+<div style="font-size:13.5px;font-weight:700;color:#fff">{{ s.tool }}</div>
+<div style="font-size:12px;color:#a39a86;margin-top:4px;line-height:1.45">{{ s.use }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="position:relative;max-width:1160px;margin:0 auto;padding:20px 32px 8px">
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#8a8273">
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#f3e6c8;color:#9a7320">P1</span> делаем первым</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#e6eafb;color:#5566b5">P2</span> усиление</span>
+<span style="display:inline-flex;align-items:center;gap:7px"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:#eee9df;color:#8a8273">P3</span> позже</span>
+<span style="margin-left:auto;display:inline-flex;align-items:center;gap:7px;color:#3f8a5b;font-weight:600"><span style="width:8px;height:8px;border-radius:2px;background:#3f8a5b"></span>тег «схема» = чем делаем бесплатно</span>
+</div>
+</section>
+
+<section style="position:relative;max-width:1160px;margin:0 auto;padding:26px 32px 80px">
+<sc-for list="{{ cats }}" as="cat" hint-placeholder-count="10">
+<div style="margin-top:40px">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px">
+<div style="font-size:22px;font-weight:800;color:#a9854c;letter-spacing:-.02em">{{ cat.no }}</div>
+<h3 style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0">{{ cat.title }}</h3>
+<div style="flex:1;height:1px;background:#e4ddd0"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px">
+<sc-for list="{{ cat.items }}" as="b" hint-placeholder-count="10">
+<div style="background:#fff;border:1px solid #ebe5da;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div style="font-size:13px;font-weight:800;color:#cdbf9f;flex:none;padding-top:2px;min-width:24px">{{ b.n }}</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between">
+<div style="font-size:15px;font-weight:700;color:#1c1b18;letter-spacing:-.01em">{{ b.t }}</div>
+<span style="flex:none;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:{{ b.priBg }};color:{{ b.priFg }}">{{ b.pri }}</span>
+</div>
+<div style="font-size:13px;color:#8a8273;margin-top:5px;line-height:1.45">{{ b.d }}</div>
+<div style="margin-top:9px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#3f8a5b;background:#eef7f1;border:1px solid #cfe8d8;border-radius:7px;padding:3px 9px"><span style="font-size:9px">▸ СХЕМА</span> {{ b.scheme }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="position:relative;max-width:1160px;margin:0 auto;padding:0 32px 90px">
+<div style="background:linear-gradient(135deg,#1c1b18,#2a2820);border-radius:22px;padding:38px;color:#ece7dd">
+<div style="color:#d8bd86;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px">Принцип</div>
+<h2 style="font-size:27px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;line-height:1.15;color:#fff">Нужен сервис? — Ставим свой.</h2>
+<p style="font-size:15.5px;color:#bdb4a0;max-width:780px;margin:0 0 8px">Платный API WhatsApp → свой шлюз на Baileys. Платная CRM-телефония → свой FreePBX. Платный конструктор документов → свой генератор (уже в системе). Платная автоматизация → свой n8n. Один VPS (~5–10 тыс ₸/мес) держит весь стек. Данные, переписка, документы и клиенты — только у вас, наружу ничего не уходит.</p>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const stats=[{v:'100',l:'бустов на free-стеке'},{v:'0 ₸',l:'подписок на сервисы'},{v:'1 VPS',l:'держит весь стек'},{v:'100%',l:'данные у вас'}];
+    const stack=[
+      {tool:'Supabase / PocketBase',use:'Своя БД, вход, realtime, файлы — free-tier или self-host'},
+      {tool:'Baileys / Evolution API',use:'WhatsApp без платного Meta API, свой шлюз на сервере'},
+      {tool:'n8n (self-hosted)',use:'Автоматизация и интеграции вместо платных Zapier/Make'},
+      {tool:'FreePBX / Asterisk',use:'Своя IP-телефония, записи звонков'},
+      {tool:'CommerceML (1С)',use:'Файловый обмен XML с 1С — стандартный, бесплатный'},
+      {tool:'NCALayer + свой генератор',use:'ЭЦП Казахстана и свои шаблоны договоров'}
+    ];
+    const rawCats=[
+      ['01','Своя база — без платных CRM',[
+        ['Свой сервер данных','Единая база на весь отдел вместо localStorage','Supabase free / PocketBase на VPS','P1'],
+        ['Вход с ролями','Директор, РОП, менеджер, юрист, финансы','Supabase Auth (бесплатно)','P1'],
+        ['Realtime-шахматка','Статус меняется у всех мгновенно','Supabase Realtime / WebSocket','P1'],
+        ['Защита от двойных продаж','Квартиру нельзя продать дважды','SQL-триггер (уже в схеме)','P1'],
+        ['Авто-бэкапы базы','Ежедневная копия + восстановление','pg_dump по cron, своё хранилище','P1'],
+        ['Журнал действий','Кто что менял — неизменяемый лог','Таблица audit_log (готова)','P1'],
+        ['Импорт шахматки из Excel','Массовая загрузка квартир и цен','SheetJS (open-source)','P1'],
+        ['Права на поля','Кто видит цены, скидки, телефоны','Postgres RLS (бесплатно)','P2'],
+        ['Офлайн-режим','Работа без интернета + догрузка','PWA + IndexedDB','P2'],
+        ['Своё мобильное приложение','CRM в кармане, APK','Capacitor (open-source)','P2']
+      ]],
+      ['02','WhatsApp — свой шлюз, без платы за API',[
+        ['Свой WhatsApp-шлюз','Переписка из CRM без платного Meta API','Baileys (WebSocket, ~50МБ RAM)','P1'],
+        ['REST + дашборд для WA','Готовый сервер с вебхуками','Evolution API / OpenWA (self-host)','P1'],
+        ['Несколько номеров','Каждый менеджер — свой номер','Multi-session в Evolution API','P1'],
+        ['Входящее → лид','Первое сообщение создаёт карточку','Webhook Baileys → CRM','P1'],
+        ['Авто-ответы и шаблоны','Быстрые ответы, прайс, локация','Baileys sendMessage','P1'],
+        ['Рассылки по сегментам','Акции, статусы броней','Очередь + лимиты','P2'],
+        ['Антибан-защита номера','Человеческий ритм отправки','baileys-antiban middleware','P1'],
+        ['Напоминания клиенту','Платёж, показ, бронь истекает','n8n + WhatsApp-шлюз','P1'],
+        ['Медиа и документы','Планировки, PDF договоров в чат','Baileys media stream','P2'],
+        ['История чата в карточке','Вся переписка по сделке','Webhook → база','P2']
+      ]],
+      ['03','Лиды — захват бесплатно',[
+        ['Форма с сайта TT CITY','Заявка сразу в CRM','Свой webhook-endpoint','P1'],
+        ['Instagram-заявки','Директ и формы → лид','Свой парсер / Graph API free','P1'],
+        ['Krisha / Korter','Звонки и сообщения с площадок','Парсер уведомлений + телефония','P1'],
+        ['Telegram-бот заявок','Лид и квалификация в боте','Telegram Bot API (бесплатно)','P1'],
+        ['Антидубль лидов','Один телефон — одна карточка','Своя дедупликация по номеру','P1'],
+        ['Авто-распределение','Лиды по менеджерам','Round-robin в n8n','P1'],
+        ['QR на баннерах/билбордах','Скан → форма с меткой','Свой QR + UTM','P2'],
+        ['Сквозная аналитика','Какая реклама даёт сделки','UTM + своя таблица','P2'],
+        ['Скоринг лида','Бюджет, срочность → приоритет','Своё правило в коде','P2'],
+        ['Пропущенный звонок = лид','Из телефонии автоматически','FreePBX webhook','P1']
+      ]],
+      ['04','Телефония — своя IP-АТС',[
+        ['Своя IP-телефония','Звонки и номер компании','FreePBX / Asterisk (open-source)','P1'],
+        ['Клик-звонок из карточки','Звонок в один клик','SIP.js / WebRTC','P1'],
+        ['Запись разговоров','Хранится в сделке','Asterisk recordings','P1'],
+        ['Карточка при звонке','Кто звонит — сразу видно','AMI webhook → CRM','P1'],
+        ['Пропущенные → задачи','Перезвонить никого не забыли','Asterisk event → задача','P1'],
+        ['Статистика звонков','Сколько, кто, длительность','CDR Asterisk','P2'],
+        ['Голос → текст заметки','Расшифровка разговора','Whisper (локально, бесплатно)','P3'],
+        ['IVR / голосовое меню','Маршрутизация входящих','FreePBX IVR','P2'],
+        ['SMS-шлюз','Уведомления по SMS','SIM-шлюз / свой модем','P3'],
+        ['Очередь звонков','Распределение по менеджерам','Asterisk queues','P2']
+      ]],
+      ['05','Документы и ЭЦП — своё',[
+        ['Свой генератор договоров','ПДКП, задаток, паркинг, коммерция…','Уже в CRM (шаблоны + автозаполнение)','P1'],
+        ['Все 7 типов из ваших .docx','Реальные тексты, автозаполнение','Свой движок шаблонов','P1'],
+        ['Авто-нумерация и реестр','Книга договоров','Своя нумерация (Т-/Б-/П-)','P1'],
+        ['ЭЦП Казахстана','Подписание онлайн','NCALayer (бесплатно, гос.)','P1'],
+        ['PDF на сервере','Единый вид, печать, архив','Свой рендер / Gotenberg','P1'],
+        ['График платежей','Рассрочка 0% авто-расчётом','Свой калькулятор','P1'],
+        ['Хранилище сканов','Паспорт, ИИН, согласия','Supabase Storage / MinIO','P1'],
+        ['Двуязычные шаблоны','Рус / каз','Свои шаблоны','P2'],
+        ['Версии договоров','Редакции и сравнение','Своя версионность','P2'],
+        ['Печать пачкой','Все приложения за раз','Свой print-модуль','P2']
+      ]],
+      ['06','Финансы и Kaspi — свой учёт',[
+        ['Калькулятор рассрочки/ипотеки','ПВ, срок, платёж в карточке','Свой расчёт (бесплатно)','P1'],
+        ['Контроль платежей','График, поступления, просрочки','Своя таблица payments','P1'],
+        ['Kaspi QR / переводы','Приём оплат','Kaspi QR (без платы за приём)','P1'],
+        ['Сверка с выпиской банка','Halyk/Otbasy/БЦК','Импорт выписки (CSV/1С)','P2'],
+        ['Авто-пени по просрочке','Начисление автоматически','Своё правило','P2'],
+        ['Кассовый план','Прогноз поступлений','Свой отчёт','P2'],
+        ['Скидки с согласованием','Право РОП на одобрение','Своя роль + флаг','P2'],
+        ['Учёт задатков','Зачёт депозита в стоимость','Своя логика','P1'],
+        ['Возвраты при расторжении','Расчёт автоматически','Свой модуль','P2'],
+        ['Долговая ведомость','Кто и сколько должен','Свой отчёт по payments','P1']
+      ]],
+      ['07','1С и учёт — файловый обмен',[
+        ['Обмен с 1С','Сделки, платежи, договоры в 1С','CommerceML (XML, бесплатно)','P1'],
+        ['Выгрузка остатков','Шахматка ↔ 1С','offers.xml / rests.xml','P1'],
+        ['Загрузка оплат из 1С','Платежи подтягиваются','orders.xml импорт','P1'],
+        ['Авто-обмен по расписанию','Каждые N минут','cron + папка обмена','P2'],
+        ['Сопоставление номенклатуры','Квартира ↔ объект 1С','Ключ по № квартиры','P2'],
+        ['Акты и счета','Печатные формы из данных','Свой генератор','P2'],
+        ['Экспорт в Excel','Любой отчёт выгрузкой','SheetJS','P1'],
+        ['Свой формат выгрузки','Если 1С нетиповая','Свой XML/CSV-адаптер','P2'],
+        ['Журнал обмена','Что и когда выгружено','Свой лог','P3'],
+        ['Бухгалтерские проводки','По сделкам и оплатам','CommerceML orders','P2']
+      ]],
+      ['08','Аналитика — свои дашборды',[
+        ['Дашборд директора','Продажи, м², выручка, остатки','Свои графики (ECharts free)','P1'],
+        ['Воронка конверсии','По этапам и менеджерам','Свой расчёт','P1'],
+        ['План / факт','По блокам и периодам','Свой отчёт','P1'],
+        ['Темпы распродажи','Sell-through и прогноз','Свой расчёт','P1'],
+        ['Рейтинг агентов','Гранд Инвест, Апарт Эксперт…','Своя группировка','P1'],
+        ['ROI источников','Стоимость лида и сделки','UTM + своя таблица','P2'],
+        ['Тепловая карта спроса','По этажам и планировкам','Свой heatmap','P3'],
+        ['Авто-отчёты','День/неделя в WhatsApp/Telegram','n8n + шлюз','P2'],
+        ['Динамика цен','Средний чек по комнатности','Свой график','P2'],
+        ['Прогноз выручки','На основе воронки','Свой расчёт','P3']
+      ]],
+      ['09','AI и автоматизация — self-hosted',[
+        ['Свой n8n','Сценарии без платных Zapier/Make','n8n (self-hosted, бесплатно)','P1'],
+        ['Триггеры','Бронь → задача → напоминание','n8n workflows','P1'],
+        ['AI-черновик ответа','По контексту переписки','Локальная/free-tier LLM','P2'],
+        ['AI-резюме звонка','Конспект в карточку','Whisper + LLM локально','P3'],
+        ['Авто-теги обращений','Категоризация входящих','Своё правило / LLM','P2'],
+        ['Умные напоминания','«Давно не касались клиента»','n8n по расписанию','P1'],
+        ['AI-подбор квартиры','Под бюджет и запрос','Свой фильтр + LLM','P2'],
+        ['Бот-квалификатор','Первичный опрос лида','Telegram/WA бот','P2'],
+        ['Авто-постановка задач','По этапу сделки','Своё правило','P1'],
+        ['Парсер заявок','Текст/голос → структура','LLM локально','P3']
+      ]],
+      ['10','Инфраструктура — всё своё',[
+        ['Один VPS под весь стек','CRM, БД, WA, n8n, АТС','VPS ~5–10 тыс ₸/мес','P1'],
+        ['Docker-compose','Весь стек одной командой','Docker (бесплатно)','P1'],
+        ['Свой домен + HTTPS','crm.вашдомен.kz','Caddy/Nginx + Let’s Encrypt','P1'],
+        ['Доступ по VPN','Закрытый контур для отдела','WireGuard (бесплатно)','P2'],
+        ['Авто-бэкапы всего','База + файлы + сессии','restic / cron','P1'],
+        ['Мониторинг и алерты','Падения и аптайм','Uptime Kuma (open-source)','P2'],
+        ['Защита перс. данных','Шифрование ИИН/паспортов','Своё шифрование полей','P1'],
+        ['Логи и аудит сервера','Кто заходил, что делал','Свой лог','P2'],
+        ['Стейджинг-копия','Тест перед обновлением','Второй Docker-стек','P3'],
+        ['Обновления без простоя','Rolling deploy','Docker + healthcheck','P3']
+      ]]
+    ];
+    const priMap={P1:['#f3e6c8','#9a7320'],P2:['#e6eafb','#5566b5'],P3:['#eee9df','#8a8273']};
+    let n=0;
+    const cats=rawCats.map(c=>({no:c[0],title:c[1],items:c[2].map(it=>{n++;return{n:String(n).padStart(2,'0'),t:it[0],d:it[1],scheme:it[2],pri:it[3],priBg:priMap[it[3]][0],priFg:priMap[it[3]][1]};})}));
+    return {stats,stack,cats};
+  }
+}
+</script>
+</body>
+</html>

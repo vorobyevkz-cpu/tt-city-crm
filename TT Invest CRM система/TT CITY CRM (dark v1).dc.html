@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f1ede4;color:#23211d;font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+input,select,textarea,button{font-family:inherit}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:#d8d0c0;border-radius:10px;border:3px solid #f1ede4}
+::-webkit-scrollbar-track{background:transparent}
+::placeholder{color:#a9a294}
+@keyframes ttin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ttshake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
+</style>
+</helmet>
+
+<!-- ░░░ LOGIN ░░░ -->
+<sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;background:linear-gradient(160deg,#f6f3ec,#ece5d6)">
+<div style="position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:900px;height:560px;background:radial-gradient(ellipse at center,rgba(194,160,107,.22),transparent 64%);pointer-events:none"></div>
+<div style="position:relative;width:100%;max-width:392px;background:#fff;border:1px solid #e7e0d1;border-radius:24px;padding:42px 36px;box-shadow:0 30px 70px rgba(120,100,60,.16);animation:ttin .5s ease">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center">
+<img src="assets/logo-gold.png" alt="TT INVEST" style="width:76px;height:auto"/>
+<div style="margin-top:14px;font-size:18px;font-weight:800;letter-spacing:.22em;color:#23211d">TT&nbsp;INVEST</div>
+<div style="margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#b08d57">CRM · ЖК TT CITY</div>
+<h1 style="font-size:23px;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px">Вход в систему</h1>
+<p style="font-size:13.5px;color:#938c7e;margin:0 0 24px">Отдел продаж · Астана</p>
+</div>
+<form onSubmit="{{ doLogin }}">
+<label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:8px">Пароль</label>
+<input id="login_pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••" style="width:100%;padding:14px 16px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:13px;color:#23211d;font-size:18px;letter-spacing:.3em;text-align:center;outline:none"/>
+<sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;text-align:center;font-size:13px;color:#c0504a;font-weight:600;animation:ttshake .4s">Неверный пароль</div>
+</sc-if>
+<button type="submit" style="width:100%;margin-top:20px;padding:15px;border:none;border-radius:100px;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.01em;box-shadow:0 10px 26px rgba(163,127,76,.32)">Войти →</button>
+</form>
+</div>
+</div>
+</sc-if>
+
+<!-- ░░░ APP ░░░ -->
+<sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh">
+
+<!-- SIDEBAR -->
+<aside style="width:250px;flex:none;background:#fff;border-right:1px solid #e9e2d4;padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+<div style="display:flex;align-items:center;gap:12px;padding:4px 8px 22px">
+<img src="assets/logo-gold.png" alt="TT" style="width:36px;height:36px;object-fit:contain;flex:none"/>
+<div style="min-width:0"><div style="font-size:15px;font-weight:800;letter-spacing:.05em;line-height:1.1;white-space:nowrap">TT&nbsp;INVEST</div><div style="font-size:10.5px;color:#a39a88;font-weight:700;letter-spacing:.1em;margin-top:3px;white-space:nowrap">CRM · ЖК TT CITY</div></div>
+</div>
+<nav style="display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{ navItems }}" as="ni" hint-placeholder-count="7">
+<button onClick="{{ ni.go }}" style="{{ ni.style }}"><span style="width:18px;display:inline-flex;flex:none" innerHTML="{{ ni.icon }}"></span>{{ ni.label }}<sc-if value="{{ ni.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:11px;font-weight:700;background:#f0e6d2;color:#a37f4c;padding:1px 8px;border-radius:20px">{{ ni.badgeVal }}</span></sc-if></button>
+</sc-for>
+</nav>
+<div style="margin-top:auto;padding:15px 14px;background:linear-gradient(150deg,#faf7f0,#f3ecdc);border-radius:15px;border:1px solid #ece3d0">
+<div style="font-size:11px;color:#938c7e;font-weight:600">Свободно квартир</div>
+<div style="font-size:23px;font-weight:800;color:#a37f4c;letter-spacing:-.02em;margin-top:2px">{{ k.free }}<span style="font-size:13px;color:#bcb29e;font-weight:600"> / {{ k.total }}</span></div>
+<button onClick="{{ doLogout }}" style="margin-top:12px;width:100%;padding:9px;background:#fff;border:1px solid #e7dfce;border-radius:10px;color:#7c7568;font-size:12px;font-weight:600;cursor:pointer">Выйти</button>
+</div>
+</aside>
+
+<!-- MAIN -->
+<main style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:16px;padding:18px 32px;border-bottom:1px solid #e9e2d4;position:sticky;top:0;background:rgba(241,237,228,.86);backdrop-filter:blur(14px);z-index:20">
+<div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#b08d57">{{ head.eyebrow }}</div><h1 style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin:3px 0 0">{{ head.title }}</h1></div>
+<button onClick="{{ newClient }}" style="padding:10px 18px;border:1px solid #e0d8c6;background:#fff;border-radius:100px;color:#3a362f;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none">+ Клиент</button>
+<button onClick="{{ newDeal }}" style="padding:10px 18px;border:none;border-radius:100px;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 6px 16px rgba(163,127,76,.26)">+ Сделка</button>
+</header>
+<div style="flex:1;padding:28px 32px 64px;overflow:auto">
+
+<!-- DASHBOARD -->
+<sc-if value="{{ r.dashboard }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:14px;margin-bottom:14px">
+<sc-for list="{{ kpis }}" as="kp" hint-placeholder-count="5">
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(120,100,60,.04)">
+<div style="font-size:12px;color:#938c7e;font-weight:600">{{ kp.l }}</div>
+<div style="font-size:27px;font-weight:800;letter-spacing:-.03em;margin-top:8px;color:{{ kp.c }}">{{ kp.v }}</div>
+<div style="font-size:12px;color:#bcb29e;margin-top:4px">{{ kp.s }}</div>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px">
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;padding:24px">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><h3 style="font-size:15px;font-weight:700;margin:0">Распределение фонда</h3><span style="font-size:12px;color:#938c7e">{{ k.total }} квартир · 2 блока</span></div>
+<sc-for list="{{ statusBars }}" as="sb" hint-placeholder-count="4">
+<div style="margin-bottom:15px">
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px"><span style="color:#5f5a50;font-weight:600">{{ sb.label }}</span><span style="color:#938c7e">{{ sb.count }} · {{ sb.pct }}%</span></div>
+<div style="height:9px;background:#f1ece1;border-radius:6px;overflow:hidden"><div style="height:100%;width:{{ sb.w }};border-radius:6px;background:{{ sb.color }}"></div></div>
+</div>
+</sc-for>
+<div style="margin-top:22px;padding-top:18px;border-top:1px solid #efe8da;display:flex;gap:30px;flex-wrap:wrap">
+<div><div style="font-size:11px;color:#938c7e;font-weight:600">Реализовано</div><div style="font-size:20px;font-weight:800;color:#a37f4c;margin-top:3px">{{ k.soldSumFmt }}</div></div>
+<div><div style="font-size:11px;color:#938c7e;font-weight:600">В работе</div><div style="font-size:20px;font-weight:800;color:#c0892a;margin-top:3px">{{ k.pipeSumFmt }}</div></div>
+<div><div style="font-size:11px;color:#938c7e;font-weight:600">Свободно</div><div style="font-size:20px;font-weight:800;color:#2e8b6b;margin-top:3px">{{ k.freeSumFmt }}</div></div>
+</div>
+</div>
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;padding:24px">
+<h3 style="font-size:15px;font-weight:700;margin:0 0 14px">Свежие сделки</h3>
+<sc-for list="{{ recentDeals }}" as="rd" hint-placeholder-count="6">
+<div onClick="{{ rd.open }}" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f1ece1;cursor:pointer">
+<div style="width:34px;height:34px;border-radius:9px;background:#f3ecdc;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#a37f4c;flex:none">{{ rd.initials }}</div>
+<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ rd.clientName }}</div><div style="font-size:11.5px;color:#938c7e">{{ rd.unitLabel }}</div></div>
+<div style="text-align:right;flex:none"><div style="font-size:12.5px;font-weight:700;color:#a37f4c">{{ rd.totalFmt }}</div><div style="font-size:10.5px;font-weight:600;color:{{ rd.stageColor }}">{{ rd.stage }}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ШАХМАТКА -->
+<sc-if value="{{ r.sheet }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+<sc-for list="{{ blocks }}" as="bl" hint-placeholder-count="2">
+<button onClick="{{ bl.select }}" style="{{ bl.style }}">Блок {{ bl.id }}<span style="font-size:11px;opacity:.65;margin-left:7px">{{ bl.free }} своб.</span></button>
+</sc-for>
+<div style="flex:1"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ roomFilters }}" as="rf" hint-placeholder-count="5">
+<button onClick="{{ rf.select }}" style="{{ rf.style }}">{{ rf.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+<sc-for list="{{ legend }}" as="lg" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#5f5a50;font-weight:600"><span style="width:13px;height:13px;border-radius:4px;background:{{ lg.bg }};border:1px solid {{ lg.bd }}"></span>{{ lg.label }} · {{ lg.count }}</div>
+</sc-for>
+</div>
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;padding:18px;overflow-x:auto">
+<sc-for list="{{ floorRows }}" as="fr" hint-placeholder-count="19">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
+<div style="width:42px;flex:none;text-align:right;font-size:12px;font-weight:700;color:#bcb29e">{{ fr.floorLabel }}</div>
+<div style="display:flex;gap:7px">
+<sc-for list="{{ fr.units }}" as="u" hint-placeholder-count="9">
+<div onClick="{{ u.open }}" title="{{ u.title }}" style="{{ u.cellStyle }}"><span style="font-size:12px;font-weight:800;line-height:1.05">{{ u.numShort }}</span><span style="font-size:9px;opacity:.85;font-weight:600">{{ u.areaShort }}</span><sc-if value="{{ u.hasName }}" hint-placeholder-val="{{ false }}"><span style="font-size:8px;opacity:.9;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:54px">{{ u.nameShort }}</span></sc-if></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ sheetEmpty }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:40px;color:#a9a294;font-size:14px">Нет квартир под фильтр</div></sc-if>
+</div>
+</sc-if>
+
+<!-- СДЕЛКИ -->
+<sc-if value="{{ r.deals }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:13px;overflow-x:auto;padding-bottom:10px;align-items:flex-start">
+<sc-for list="{{ kanban }}" as="col" hint-placeholder-count="6">
+<div style="flex:none;width:264px;background:#f7f3ea;border:1px solid #e9e2d4;border-radius:16px;padding:13px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:13px;padding:0 4px"><span style="width:8px;height:8px;border-radius:50%;background:{{ col.color }}"></span><span style="font-size:13px;font-weight:700;color:#3a362f">{{ col.label }}</span><span style="margin-left:auto;font-size:12px;color:#a9a294;font-weight:600">{{ col.count }}</span></div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ col.deals }}" as="d" hint-placeholder-count="3">
+<div style="background:#fff;border:1px solid #ebe4d6;border-left:3px solid {{ col.color }};border-radius:11px;padding:12px;box-shadow:0 1px 2px rgba(120,100,60,.05)">
+<div onClick="{{ d.open }}" style="cursor:pointer">
+<div style="font-size:13.5px;font-weight:700">{{ d.clientName }}</div>
+<div style="font-size:11.5px;color:#938c7e;margin-top:2px">{{ d.unitLabel }}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><span style="font-size:13px;font-weight:700;color:#a37f4c">{{ d.totalFmt }}</span><span style="font-size:10.5px;color:#938c7e;background:#f3ecdc;padding:2px 7px;border-radius:20px">{{ d.source }}</span></div>
+</div>
+<div style="display:flex;gap:6px;margin-top:10px">
+<button onClick="{{ d.prev }}" style="flex:1;padding:5px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:7px;color:#938c7e;font-size:14px;cursor:pointer">‹</button>
+<button onClick="{{ d.next }}" style="flex:1;padding:5px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:7px;color:#938c7e;font-size:14px;cursor:pointer">›</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- КЛИЕНТЫ -->
+<sc-if value="{{ r.clients }}" hint-placeholder-val="{{ false }}">
+<div style="margin-bottom:16px;max-width:340px"><input value="{{ clientSearch }}" onInput="{{ onClientSearch }}" placeholder="Поиск по имени или телефону…" style="width:100%;padding:11px 16px;background:#fff;border:1px solid #e2dac9;border-radius:100px;color:#23211d;font-size:13.5px;outline:none"/></div>
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;overflow:hidden">
+<div style="display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr;padding:13px 22px;border-bottom:1px solid #efe8da;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#a9a294"><div>Клиент</div><div>Телефон</div><div>Сделок</div><div>Источник</div></div>
+<sc-for list="{{ clientRows }}" as="c" hint-placeholder-count="8">
+<div style="display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr;padding:14px 22px;border-bottom:1px solid #f3 ece1;align-items:center">
+<div style="display:flex;align-items:center;gap:11px"><div style="width:32px;height:32px;border-radius:9px;background:#f3ecdc;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#a37f4c">{{ c.initials }}</div><span style="font-size:13.5px;font-weight:600">{{ c.name }}</span></div>
+<div style="font-size:13px;color:#5f5a50">{{ c.phone }}</div>
+<div style="font-size:13px;color:#5f5a50">{{ c.dealsCount }}</div>
+<div style="font-size:12.5px;color:#938c7e">{{ c.source }}</div>
+</div>
+</sc-for>
+<sc-if value="{{ clientsEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#a9a294;font-size:14px">Никого не найдено</div></sc-if>
+</div>
+</sc-if>
+
+<!-- ДОГОВОРЫ -->
+<sc-if value="{{ r.contracts }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;overflow:hidden">
+<div style="display:grid;grid-template-columns:1.3fr 1.1fr 1.8fr 1.2fr 1fr 0.8fr;padding:13px 22px;border-bottom:1px solid #efe8da;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#a9a294"><div>Номер</div><div>Тип</div><div>Клиент</div><div>Квартира</div><div>Сумма</div><div></div></div>
+<sc-for list="{{ contractRows }}" as="ct" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:1.3fr 1.1fr 1.8fr 1.2fr 1fr 0.8fr;padding:13px 22px;border-bottom:1px solid #f3ece1;align-items:center">
+<div style="font-size:12.5px;font-weight:700;color:#a37f4c">{{ ct.number }}</div>
+<div><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:{{ ct.typeBg }};color:{{ ct.typeFg }}">{{ ct.typeLabel }}</span></div>
+<div style="font-size:13.5px;font-weight:600">{{ ct.clientName }}</div>
+<div style="font-size:13px;color:#5f5a50">{{ ct.unitLabel }}</div>
+<div style="font-size:13px;font-weight:700;color:#a37f4c">{{ ct.totalFmt }}</div>
+<div style="text-align:right"><button onClick="{{ ct.openView }}" style="padding:6px 14px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:8px;color:#3a362f;font-size:12px;font-weight:600;cursor:pointer">Открыть</button></div>
+</div>
+</sc-for>
+<sc-if value="{{ contractsEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:46px;text-align:center;color:#a9a294;font-size:14px">Договоров пока нет.<br/>Сформируйте документ из карточки сделки.</div></sc-if>
+</div>
+</sc-if>
+
+<!-- ОТЧЁТЫ -->
+<sc-if value="{{ r.reports }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;overflow:hidden;margin-bottom:16px">
+<div style="display:grid;grid-template-columns:1.4fr repeat(5,1fr);padding:13px 22px;border-bottom:1px solid #efe8da;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#a9a294"><div>Тип</div><div>Всего</div><div>Свободно</div><div>Бронь</div><div>Реализ.</div><div>Ср. цена м²</div></div>
+<sc-for list="{{ reportRows }}" as="rr" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:1.4fr repeat(5,1fr);padding:13px 22px;border-bottom:1px solid #f3ece1;align-items:center;font-size:13px">
+<div style="font-weight:700">{{ rr.label }}</div><div style="color:#5f5a50">{{ rr.total }}</div><div style="color:#2e8b6b;font-weight:600">{{ rr.free }}</div><div style="color:#c0892a">{{ rr.reserve }}</div><div style="color:#938c7e">{{ rr.sold }}</div><div style="color:#5f5a50">{{ rr.avgFmt }}</div>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<sc-for list="{{ reportKpis }}" as="rk" hint-placeholder-count="4">
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:16px;padding:20px"><div style="font-size:12px;color:#938c7e;font-weight:600">{{ rk.l }}</div><div style="font-size:23px;font-weight:800;color:{{ rk.c }};margin-top:6px;letter-spacing:-.02em">{{ rk.v }}</div></div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- НАСТРОЙКИ -->
+<sc-if value="{{ r.settings }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;padding:24px">
+<h3 style="font-size:15px;font-weight:700;margin:0 0 4px">Цена за м² по типу</h3>
+<p style="font-size:12.5px;color:#938c7e;margin:0 0 18px">Применяется к стоимости квартир этого типа</p>
+<sc-for list="{{ priceRows }}" as="pr" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f1ece1"><span style="font-size:13.5px;color:#5f5a50;font-weight:600">{{ pr.label }}</span><div style="display:flex;align-items:center;gap:6px"><input value="{{ pr.val }}" onChange="{{ pr.onChange }}" style="width:130px;padding:8px 12px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:9px;color:#23211d;font-size:13px;text-align:right;outline:none"/><span style="font-size:12px;color:#a9a294">₸</span></div></div>
+</sc-for>
+</div>
+<div style="background:#fff;border:1px solid #ebe4d6;border-radius:18px;padding:24px">
+<h3 style="font-size:15px;font-weight:700;margin:0 0 18px">Данные</h3>
+<div style="display:flex;flex-direction:column;gap:10px">
+<button onClick="{{ exportJSON }}" style="padding:12px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:10px;color:#3a362f;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left">↓ Экспорт базы (JSON)</button>
+<label style="padding:12px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:10px;color:#3a362f;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;display:block">↑ Импорт базы<input type="file" accept="application/json" onChange="{{ importJSON }}" style="display:none"/></label>
+<button onClick="{{ reseed }}" style="padding:12px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:10px;color:#c0892a;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left">⟲ Сбросить к реальной шахматке</button>
+<button onClick="{{ clearAll }}" style="padding:12px;background:#fbeceb;border:1px solid #f0d3cf;border-radius:10px;color:#c0504a;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left">⨯ Очистить всё</button>
+</div>
+<div style="margin-top:18px;padding-top:16px;border-top:1px solid #efe8da;font-size:12px;color:#a9a294">ЖК TT CITY · комфорт+ · г. Астана, ул. Ахмета Байтурсынова<br/>Застройщик ТОО «TT INVEST» · рассрочка 0% / 12 мес.<br/>323 квартиры · Блок 1 (152) + Блок 2 (171)</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</main>
+</div>
+
+<!-- UNIT PANEL -->
+<sc-if value="{{ unitOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeUnit }}" style="position:fixed;inset:0;background:rgba(40,34,22,.32);z-index:40;animation:ttin .2s"></div>
+<div style="position:fixed;top:0;right:0;height:100vh;width:418px;max-width:94vw;background:#faf8f3;border-left:1px solid #e7e0d1;z-index:41;overflow-y:auto;animation:ttin .28s ease;box-shadow:-30px 0 60px rgba(120,100,60,.14)">
+<div style="padding:26px 28px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between"><div><div style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#b08d57">Блок {{ u.block }} · этаж {{ u.floor }}</div><h2 style="font-size:27px;font-weight:800;letter-spacing:-.02em;margin:6px 0 0">Кв. {{ u.num }}</h2></div><button onClick="{{ closeUnit }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #e7dfce;background:#fff;color:#938c7e;font-size:16px;cursor:pointer">×</button></div>
+<div style="display:inline-flex;margin-top:12px;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;background:{{ u.badgeBg }};color:{{ u.badgeFg }};border:1px solid {{ u.badgeBd }}">{{ u.statusLabel }}<sc-if value="{{ u.hasOwner }}" hint-placeholder-val="{{ false }}"><span style="opacity:.85"> · {{ u.ownerName }}</span></sc-if></div>
+
+<div style="margin-top:18px;background:#fff;border:1px solid #ece4d4;border-radius:16px;overflow:hidden">
+<div style="width:100%;display:flex">{{ u.planImg }}</div>
+<div style="padding:9px 14px;border-top:1px solid #f1ece1;font-size:11.5px;color:#938c7e;font-weight:600;display:flex;justify-content:space-between"><span>Планировка · {{ u.roomsLabel }}</span><span>{{ u.areaFmt }} м²</span></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+<div style="background:#fff;border:1px solid #ece4d4;border-radius:12px;padding:13px"><div style="font-size:11px;color:#938c7e;font-weight:600">Цена за м²</div><div style="font-size:15px;font-weight:700;margin-top:3px">{{ u.priceM2Fmt }}</div></div>
+<div style="background:#fff;border:1px solid #ece4d4;border-radius:12px;padding:13px"><div style="font-size:11px;color:#938c7e;font-weight:600">Стоимость</div><div style="font-size:15px;font-weight:800;color:#a37f4c;margin-top:3px">{{ u.totalFmt }}</div></div>
+</div>
+
+<div style="margin-top:14px;background:#fff;border:1px solid #ece4d4;border-radius:14px;padding:15px">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#b08d57;letter-spacing:.04em;text-transform:uppercase;margin-bottom:11px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c0892a" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Инсоляция</div>
+<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span style="color:#7c7568">Ориентация окон</span><span style="font-weight:700">{{ u.orient }}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span style="color:#7c7568">Инсоляция (норма ≥ 2 ч)</span><span style="font-weight:700;color:{{ u.insColor }}">{{ u.insHours }} ч/сут</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span style="color:#7c7568">Освещённость</span><span style="font-weight:700">{{ u.insLabel }}</span></div>
+<div style="height:7px;background:#f1ece1;border-radius:5px;overflow:hidden;margin-top:8px"><div style="height:100%;width:{{ u.insW }};border-radius:5px;background:linear-gradient(90deg,#e8b94a,#c0892a)"></div></div>
+</div>
+
+<sc-if value="{{ u.hasDeal }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ u.openDeal }}" style="margin-top:14px;padding:13px;background:#fff;border:1px solid #ece4d4;border-radius:12px;cursor:pointer"><div style="font-size:11px;color:#938c7e;font-weight:600">Сделка</div><div style="font-size:14px;font-weight:700;margin-top:3px">{{ u.dealClient }} · {{ u.dealStage }} →</div></div>
+</sc-if>
+
+<div style="margin-top:20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9a294;margin-bottom:10px">Действия</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-if value="{{ u.canDeal }}" hint-placeholder-val="{{ false }}"><button onClick="{{ u.createDeal }}" style="padding:13px;border:none;border-radius:11px;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(163,127,76,.26)">Создать сделку и забронировать</button></sc-if>
+<button onClick="{{ u.printSheet }}" style="padding:12px;border:1px solid #e0d8c6;background:#fff;border-radius:11px;color:#3a362f;font-size:13.5px;font-weight:600;cursor:pointer">📄 Квартирный лист (печать)</button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+<button onClick="{{ u.setFree }}" style="padding:11px;border:1px solid #cfe6da;background:#eaf5ef;border-radius:10px;color:#2e8b6b;font-size:13px;font-weight:700;cursor:pointer">Свободно</button>
+<button onClick="{{ u.setReserve }}" style="padding:11px;border:1px solid #ecd8a6;background:#fbf2dd;border-radius:10px;color:#c0892a;font-size:13px;font-weight:700;cursor:pointer">Бронь</button>
+<button onClick="{{ u.setBarter }}" style="padding:11px;border:1px solid #d6cef0;background:#eeeafb;border-radius:10px;color:#6a5bd0;font-size:13px;font-weight:700;cursor:pointer">Бартер</button>
+<button onClick="{{ u.setSold }}" style="padding:11px;border:1px solid #efc9c4;background:#fae9e7;border-radius:10px;color:#b5524a;font-size:13px;font-weight:700;cursor:pointer">Продано</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- DEAL FORM MODAL -->
+<sc-if value="{{ dealFormOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(40,34,22,.4);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;animation:ttin .2s">
+<div onClick="{{ stop }}" style="width:100%;max-width:444px;background:#fff;border:1px solid #e7e0d1;border-radius:20px;padding:28px;animation:ttin .26s;box-shadow:0 30px 70px rgba(120,100,60,.2)">
+<h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px">Новая сделка</h2>
+<p style="font-size:12.5px;color:#938c7e;margin:0 0 22px">{{ dealFormUnit }}</p>
+<div style="display:flex;flex-direction:column;gap:13px">
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Клиент</label><input id="df_name" placeholder="Имя клиента" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"/></div>
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Телефон</label><input id="df_phone" placeholder="+7 ___ ___ __ __" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"/></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Источник</label><select id="df_source" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"><option>Instagram</option><option>Krisha.kz</option><option>Звонок</option><option>Сайт</option><option>Рекомендация</option><option>2GIS</option></select></div>
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Этап</label><select id="df_stage" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"><option>Лид</option><option>Показ</option><option>Бронь</option><option>ПДКП</option><option>Оплата</option><option>Закрыта</option></select></div>
+</div>
+</div>
+<div style="display:flex;gap:10px;margin-top:24px"><button onClick="{{ closeModal }}" style="flex:1;padding:12px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:11px;color:#5f5a50;font-size:14px;font-weight:600;cursor:pointer">Отмена</button><button onClick="{{ saveDeal }}" style="flex:1.4;padding:12px;border:none;border-radius:11px;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:14px;font-weight:700;cursor:pointer">Создать</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- CLIENT FORM MODAL -->
+<sc-if value="{{ clientFormOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(40,34,22,.4);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;animation:ttin .2s">
+<div onClick="{{ stop }}" style="width:100%;max-width:420px;background:#fff;border:1px solid #e7e0d1;border-radius:20px;padding:28px;animation:ttin .26s;box-shadow:0 30px 70px rgba(120,100,60,.2)">
+<h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 22px">Новый клиент</h2>
+<div style="display:flex;flex-direction:column;gap:13px">
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Имя</label><input id="cf_name" placeholder="ФИО" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"/></div>
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Телефон</label><input id="cf_phone" placeholder="+7 ___ ___ __ __" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"/></div>
+<div><label style="display:block;font-size:12px;font-weight:600;color:#7c7568;margin-bottom:6px">Источник</label><select id="cf_source" style="width:100%;padding:12px 14px;background:#f7f4ee;border:1px solid #e2dac9;border-radius:10px;color:#23211d;font-size:14px;outline:none"><option>Instagram</option><option>Krisha.kz</option><option>Звонок</option><option>Сайт</option><option>Рекомендация</option><option>2GIS</option></select></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:24px"><button onClick="{{ closeModal }}" style="flex:1;padding:12px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:11px;color:#5f5a50;font-size:14px;font-weight:600;cursor:pointer">Отмена</button><button onClick="{{ saveClient }}" style="flex:1.4;padding:12px;border:none;border-radius:11px;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:14px;font-weight:700;cursor:pointer">Добавить</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- DEAL DETAIL MODAL -->
+<sc-if value="{{ dealDetailOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(40,34,22,.4);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;animation:ttin .2s">
+<div onClick="{{ stop }}" style="width:100%;max-width:470px;background:#fff;border:1px solid #e7e0d1;border-radius:20px;padding:28px;animation:ttin .26s;box-shadow:0 30px 70px rgba(120,100,60,.2);max-height:90vh;overflow-y:auto">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#b08d57">Сделка · {{ dd.stage }}</div><h2 style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin:6px 0 0">{{ dd.clientName }}</h2><div style="font-size:13px;color:#938c7e;margin-top:3px">{{ dd.phone }}</div></div><button onClick="{{ closeModal }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #e7dfce;background:#fff;color:#938c7e;font-size:16px;cursor:pointer">×</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px">
+<div style="background:#f7f3ea;border-radius:12px;padding:14px"><div style="font-size:11px;color:#938c7e;font-weight:600">Квартира</div><div style="font-size:15px;font-weight:700;margin-top:3px">{{ dd.unitLabel }}</div></div>
+<div style="background:#f7f3ea;border-radius:12px;padding:14px"><div style="font-size:11px;color:#938c7e;font-weight:600">Сумма</div><div style="font-size:15px;font-weight:800;color:#a37f4c;margin-top:3px">{{ dd.totalFmt }}</div></div>
+<div style="background:#f7f3ea;border-radius:12px;padding:14px"><div style="font-size:11px;color:#938c7e;font-weight:600">Источник</div><div style="font-size:15px;font-weight:700;margin-top:3px">{{ dd.source }}</div></div>
+<div style="background:#f7f3ea;border-radius:12px;padding:14px"><div style="font-size:11px;color:#938c7e;font-weight:600">Создана</div><div style="font-size:15px;font-weight:700;margin-top:3px">{{ dd.created }}</div></div>
+</div>
+<div style="margin-top:20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9a294;margin-bottom:10px">Этап сделки</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ dd.stages }}" as="ds" hint-placeholder-count="6">
+<button onClick="{{ ds.set }}" style="{{ ds.style }}">{{ ds.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ dd.canContract }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9a294;margin-bottom:10px">Документы</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{ dd.docTypes }}" as="dt" hint-placeholder-count="4">
+<button onClick="{{ dt.make }}" style="padding:11px 12px;border:1px solid #e0d8c6;background:#faf7f0;border-radius:10px;color:#3a362f;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left">📄 {{ dt.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;gap:10px;margin-top:22px">
+<button onClick="{{ dd.delete }}" style="padding:12px 18px;background:#fbeceb;border:1px solid #f0d3cf;border-radius:11px;color:#c0504a;font-size:13.5px;font-weight:600;cursor:pointer">Удалить</button>
+<div style="flex:1"></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- DOC VIEW -->
+<sc-if value="{{ docOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;background:rgba(40,34,22,.62);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:30px;overflow-y:auto;animation:ttin .2s">
+<div style="width:100%;max-width:760px;background:#e9e3d6;border:1px solid #d8d0bf;border-radius:16px;overflow:hidden;animation:ttin .26s;box-shadow:0 30px 80px rgba(60,50,30,.4)">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:15px 22px;background:#fff;border-bottom:1px solid #ece4d4"><span style="font-size:13px;font-weight:700;color:#a37f4c">{{ dv.number }} · {{ dv.typeLabel }}</span><div style="display:flex;gap:9px"><button onClick="{{ printDoc }}" style="padding:9px 17px;border:none;border-radius:9px;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer">Печать / PDF</button><button onClick="{{ closeDoc }}" style="padding:9px 15px;background:#f7f3ea;border:1px solid #e7dfce;border-radius:9px;color:#5f5a50;font-size:12.5px;font-weight:600;cursor:pointer">Закрыть</button></div></div>
+<div style="padding:22px;max-height:74vh;overflow-y:auto"><div id="doc_paper" innerHTML="{{ dv.html }}" style="background:#fff;color:#1a1a1a;padding:46px 52px;font-size:13px;line-height:1.7;border-radius:5px;box-shadow:0 4px 18px rgba(60,50,30,.12)"></div></div>
+</div>
+</div>
+</sc-if>
+
+<!-- TOAST -->
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:90;background:#2a2620;color:#f6f1e6;padding:13px 22px;border-radius:100px;font-size:13.5px;font-weight:600;box-shadow:0 14px 40px rgba(40,34,22,.4);animation:ttin .25s">{{ toast }}</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.KEY='ttcity_crm_v2';
+    this.PIN='110300';
+    this.STAGES=[
+      {k:'Лид',c:'#938c7e'},{k:'Показ',c:'#7c9bb0'},{k:'Бронь',c:'#c0892a'},
+      {k:'ПДКП',c:'#6a5bd0'},{k:'Оплата',c:'#3f7fb0'},{k:'Закрыта',c:'#a37f4c'}
+    ];
+    this.DOCTYPES=[
+      {k:'pdkp',label:'ПДКП'},{k:'zadatok',label:'Договор задатка'},
+      {k:'rastor',label:'Расторжение'},{k:'tristoron',label:'Трёхстороннее'}
+    ];
+    this.db=this.load();
+    this.state={
+      authed:(typeof sessionStorage!=='undefined'&&sessionStorage.getItem('ttcity_auth')==='1'),
+      loginErr:false, route:'dashboard', block:'1',
+      roomFilter:'all', selUnit:null, modal:null, dealForm:null,
+      dealDetail:null, doc:null, clientSearch:'', toast:''
+    };
+  }
+  /* ---------- data ---------- */
+  load(){
+    try{const raw=localStorage.getItem(this.KEY);if(raw){const d=JSON.parse(raw);if(d&&d.units&&d.units.length>300)return d;}}catch(e){}
+    const d=this.seed(); try{localStorage.setItem(this.KEY,JSON.stringify(d));}catch(e){} return d;
+  }
+  save(){try{localStorage.setItem(this.KEY,JSON.stringify(this.db));}catch(e){}}
+  persist(){this.save();this.forceUpdate();}
+  // Real TT CITY occupancy from Шахматка CITY (num -> [name, kind])
+  occupancy(){return {
+    13:['Рауф','reserve'],21:['Дария','reserve'],52:['Турал','reserve'],93:['Данияр','reserve'],133:['Диас','reserve'],
+    157:['Мухтар','reserve'],166:['Айжан','reserve'],169:['Самал','reserve'],170:['Ислам','barter'],
+    172:['Эльбрус','barter'],173:['Айгуль','reserve'],175:['Мухтар','reserve'],177:['Эльбрус','barter'],178:['Эльбрус','barter'],
+    180:['Бибигуль','reserve'],182:['Молдир','reserve'],184:['Бибигуль','reserve'],186:['Талгат','reserve'],187:['Бибигуль','reserve'],
+    191:['Молдир','reserve'],193:['Асель','reserve'],195:['Райхан','reserve'],196:['Мухаммед','reserve'],
+    202:['Алмаз','reserve'],205:['Ирина','reserve'],
+    211:['Алмаз','reserve'],213:['Айнур','reserve'],214:['Айжан','reserve'],215:['Айжан','reserve'],
+    220:['Бибигуль','reserve'],222:['Данияр','reserve'],223:['Бибигуль','reserve'],
+    226:['Ержан','reserve'],227:['Жансая','reserve'],229:['Ержан','reserve'],
+    236:['Жансая','reserve'],238:['Динара','reserve'],
+    247:['Айжан','reserve'],248:['ИП Акбаян','barter'],
+    256:['Бибигуль','reserve'],259:['Бибигуль','reserve'],
+    265:['Акбота','reserve'],274:['Канан','reserve'],283:['Мухтар','reserve'],
+    292:['Бибигуль','reserve'],301:['Мухтар','reserve'],310:['Мухтар','reserve']
+  };}
+  roomsByArea(a){ if(a<=36)return 0; if(a<=43)return 1; if(a<=55)return 1; if(a<66)return 2; return 3; }
+  planByArea(a){ if(a<=36)return 'assets/plan-35.webp'; if(a<=43)return 'assets/plan-42.webp'; if(a<=55)return 'assets/plan-52.webp'; if(a<=64)return (a<64?'assets/plan-63.webp':'assets/plan-64.webp'); if(a<66)return 'assets/plan-64.webp'; return 'assets/plan-88.webp'; }
+  seed(){
+    const occ=this.occupancy();
+    const units=[];
+    const pricePer={'35':480000,'42':470000,'52':450000,'63':430000,'64':430000,'88':400000};
+    const b1=[63.56,42,42,88.53,88.53,42,42,52.8];
+    const b2=[63.56,42,42,64.8,35.07,64.8,42,42,52.8];
+    const orients=['Юг','Юго-восток','Восток','Юго-запад','Запад','Юго-восток','Юг','Юго-запад','Восток'];
+    const mk=(num,block,floor,pos,area)=>{
+      const rooms=this.roomsByArea(area);
+      const akey=area<=36?'35':area<=43?'42':area<=55?'52':area<64?'63':area<66?'64':'88';
+      const priceM2=pricePer[akey];
+      const o=occ[num];
+      const orient=orients[(pos+floor)%orients.length];
+      const baseH={'Юг':6.4,'Юго-восток':5.2,'Юго-запад':5.0,'Восток':3.6,'Запад':3.4}[orient]||3;
+      const insHours=Math.round((baseH+Math.min(floor,12)*0.06)*10)/10;
+      return {id:'u'+num,num,block,floor,pos,rooms,area,priceM2,total:Math.round(area*priceM2),
+        status:o?o[1]:'free',owner:o?o[0]:null,dealId:null,orient,insHours};
+    };
+    for(let f=1;f<=19;f++)for(let p=1;p<=8;p++){const num=(f-1)*8+p;units.push(mk(num,'1',f,p,b1[p-1]));}
+    for(let f=1;f<=19;f++)for(let p=1;p<=9;p++){const num=153+(f-1)*9+(p-1);units.push(mk(num,'2',f,p,b2[p-1]));}
+    // build clients + deals from occupancy
+    const clients=[], deals=[]; const cmap={}; let cid=1, did=1;
+    const srcCycle=['Instagram','Krisha.kz','Рекомендация','Звонок','2GIS','Сайт'];
+    units.forEach(u=>{ if(u.owner){
+      let cl=cmap[u.owner]; if(!cl){cl={id:'c'+cid,name:u.owner,phone:'+7 7'+(0+cid%9)+'0 '+(100+cid*3)+' '+(10+cid)+(cid%9)+'4',source:srcCycle[cid%srcCycle.length],createdAt:Date.now()-cid*86400000};clients.push(cl);cmap[u.owner]=cl;cid++;}
+      const stage=u.status==='barter'?'ПДКП':'Бронь';
+      const d={id:'d'+did,clientId:cl.id,unitId:u.id,stage,source:cl.source,total:u.total,kind:u.status,createdAt:Date.now()-Math.floor(Math.random()*45)*86400000};
+      deals.push(d); u.dealId=d.id; did++;
+    }});
+    return {units,clients,deals,contracts:[],settings:{...pricePer}};
+  }
+  /* ---------- helpers ---------- */
+  money(n){n=Math.round(+n||0);return n?new Intl.NumberFormat('ru-RU').format(n)+' ₸':'—';}
+  short(n){n=+n||0; if(n>=1e9)return (Math.round(n/1e8)/10).toFixed(1).replace('.0','')+' млрд'; if(n>=1e6)return (Math.round(n/1e5)/10).toFixed(1).replace('.0','')+' млн'; return new Intl.NumberFormat('ru-RU').format(Math.round(n));}
+  roomsLabel(r){return r===0?'Студия':r+'-комн.';}
+  initials(name){return String(name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();}
+  client(id){return this.db.clients.find(c=>c.id===id);}
+  unit(id){return this.db.units.find(u=>u.id===id);}
+  deal(id){return this.db.deals.find(d=>d.id===id);}
+  stColor(stage){const s=this.STAGES.find(x=>x.k===stage);return s?s.c:'#938c7e';}
+  statusMeta(s){
+    const m={
+      free:{label:'Свободно',bg:'#eaf5ef',bd:'#bfe0cf',fg:'#2e8b6b'},
+      reserve:{label:'Бронь',bg:'#fbf2dd',bd:'#ecd8a6',fg:'#b07d1e'},
+      barter:{label:'Бартер',bg:'#eeeafb',bd:'#d6cef0',fg:'#6a5bd0'},
+      contract:{label:'Договор',bg:'#e7f0fa',bd:'#c2d6ee',fg:'#3f7fb0'},
+      sold:{label:'Продано',bg:'#fae9e7',bd:'#efc9c4',fg:'#b5524a'}
+    };
+    return m[s]||m.free;
+  }
+  insMeta(h){ if(h>=5)return {label:'Отличная',color:'#2e8b6b'}; if(h>=3)return {label:'Хорошая',color:'#c0892a'}; if(h>=2)return {label:'Норма',color:'#c0892a'}; return {label:'Слабая',color:'#b5524a'}; }
+  toast(msg){this.setState({toast:msg});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:''}),2200);}
+  syncUnitStatus(d){ if(!d.unitId)return; const u=this.unit(d.unitId); if(!u)return;
+    const map={'Бронь':'reserve','ПДКП':'contract','Оплата':'contract','Закрыта':'sold'};
+    if(d.kind==='barter'&&(d.stage==='Бронь'||d.stage==='ПДКП')){u.status='barter';return;}
+    u.status=map[d.stage]||'reserve'; }
+  setUnitStatus(uid,status){ const u=this.unit(uid); if(!u)return; u.status=status; u.owner=(status==='free')?null:u.owner;
+    if(status==='free'&&u.dealId){ const d=this.deal(u.dealId); if(d)d.unitId=null; u.dealId=null; }
+    this.persist(); }
+  setStage(did,stage){ const d=this.deal(did); if(!d)return; d.stage=stage; this.syncUnitStatus(d); this.persist(); }
+  moveDeal(did,dir){ const d=this.deal(did); if(!d)return; const ks=this.STAGES.map(s=>s.k);
+    let i=ks.indexOf(d.stage)+dir; i=Math.max(0,Math.min(ks.length-1,i)); d.stage=ks[i]; this.syncUnitStatus(d); this.persist(); }
+  delDeal(did){ const d=this.deal(did); if(!d)return; if(d.unitId){const u=this.unit(d.unitId);if(u){u.status='free';u.dealId=null;u.owner=null;}}
+    this.db.deals=this.db.deals.filter(x=>x.id!==did); this.setState({dealDetail:null,modal:null}); this.persist(); }
+  makeDoc(did,type){ const d=this.deal(did); if(!d||!d.unitId)return; const u=this.unit(d.unitId); const cl=this.client(d.clientId);
+    const tl=(this.DOCTYPES.find(x=>x.k===type)||{}).label||'Документ';
+    const pre={pdkp:'ПДКП',zadatok:'ЗАД',rastor:'РАСТ',tristoron:'ТРЁХ'}[type]||'DOC';
+    const num=pre+'-CITY-'+String(this.db.contracts.length+1).padStart(4,'0');
+    const ct={id:'ct'+Date.now(),number:num,type,typeLabel:tl,dealId:did,unitId:u.id,clientId:cl?cl.id:null,date:new Date().toLocaleDateString('ru-RU'),total:u.total};
+    this.db.contracts.unshift(ct);
+    if(type==='pdkp'){d.stage='ПДКП';this.syncUnitStatus(d);}
+    this.setState({dealDetail:null,modal:null,doc:ct.id}); this.persist(); this.toast(tl+' сформирован: '+num); }
+  /* ---------- doc html ---------- */
+  docHtml(ct){
+    const cl=this.client(ct.clientId)||{}, u=this.unit(ct.unitId)||{};
+    const name=cl.name||'__________', phone=cl.phone||'', total=this.money(ct.total);
+    const rooms=this.roomsLabel(u.rooms), area=u.area, pm2=this.money(u.priceM2), num=u.num, block=u.block, floor=u.floor;
+    const head=(t,sub)=>'<div style="text-align:center;margin-bottom:22px"><div style="font-size:16px;font-weight:800;letter-spacing:.02em">'+t+'</div><div style="font-size:12px;color:#666;margin-top:5px">'+sub+'</div></div>'+
+      '<div style="display:flex;justify-content:space-between;font-size:12px;color:#444;margin-bottom:18px"><span>г. Астана</span><span>'+ct.date+'</span></div>';
+    const tbl='<table style="width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:12px"><tbody>'+
+      '<tr><td style="padding:7px 10px;border:1px solid #ddd;color:#666">Адрес</td><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">ЖК «TT CITY», Блок '+block+', '+floor+' этаж, г. Астана, ул. Ахмета Байтурсынова</td></tr>'+
+      '<tr><td style="padding:7px 10px;border:1px solid #ddd;color:#666">Квартира №</td><td style="padding:7px 10px;border:1px solid #ddd;font-weight:700">'+num+'</td></tr>'+
+      '<tr><td style="padding:7px 10px;border:1px solid #ddd;color:#666">Комнатность / площадь</td><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">'+rooms+' · '+area+' м²</td></tr>'+
+      '<tr><td style="padding:7px 10px;border:1px solid #ddd;color:#666">Цена за 1 м²</td><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">'+pm2+'</td></tr>'+
+      '<tr><td style="padding:7px 10px;border:1px solid #ddd;color:#666">Полная стоимость</td><td style="padding:7px 10px;border:1px solid #ddd;font-weight:800">'+total+'</td></tr>'+
+      '</tbody></table>';
+    const sig='<div style="display:flex;justify-content:space-between;margin-top:40px;font-size:12px"><div><div style="font-weight:700;margin-bottom:32px">Продавец</div><div style="border-top:1px solid #888;padding-top:5px;color:#666">ТОО «TT INVEST» / ________</div></div><div><div style="font-weight:700;margin-bottom:32px">Покупатель</div><div style="border-top:1px solid #888;padding-top:5px;color:#666">'+name+' / ________</div></div></div>';
+    const zad=Math.round(ct.total*0.03);
+    if(ct.type==='zadatok'){
+      return head('ДОГОВОР ЗАДАТКА','№ '+ct.number+' · ЖК «TT CITY»')+
+        '<p style="margin:0 0 12px"><b>ТОО «TT INVEST»</b> («Продавец») и гр. <b>'+name+'</b> (тел. '+phone+', «Покупатель») заключили настоящий договор:</p>'+
+        '<p style="margin:0 0 8px"><b>1.</b> Покупатель передаёт Продавцу задаток в счёт причитающихся платежей по будущему договору купли-продажи квартиры:</p>'+tbl+
+        '<p style="margin:0 0 8px"><b>2.</b> Сумма задатка составляет <b>'+this.money(zad)+'</b> (3% от стоимости) и засчитывается в счёт оплаты стоимости квартиры.</p>'+
+        '<p style="margin:0 0 8px"><b>3.</b> При отказе Покупателя задаток остаётся у Продавца. При отказе Продавца — возвращается в двойном размере (ст. 338 ГК РК).</p>'+
+        '<p style="margin:0 0 18px"><b>4.</b> Стороны обязуются заключить основной договор в срок до полной оплаты по графику рассрочки 0% / 12 мес.</p>'+sig;
+    }
+    if(ct.type==='rastor'){
+      return head('СОГЛАШЕНИЕ О РАСТОРЖЕНИИ','№ '+ct.number+' · к договору по кв. '+num)+
+        '<p style="margin:0 0 12px"><b>ТОО «TT INVEST»</b> («Продавец») и гр. <b>'+name+'</b> («Покупатель») пришли к соглашению о расторжении ранее заключённого договора в отношении объекта:</p>'+tbl+
+        '<p style="margin:0 0 8px"><b>1.</b> Договор в отношении указанной квартиры расторгается по соглашению сторон с даты подписания настоящего соглашения.</p>'+
+        '<p style="margin:0 0 8px"><b>2.</b> Продавец возвращает Покупателю фактически уплаченные средства в течение 10 (десяти) рабочих дней за вычетом удержаний, предусмотренных договором.</p>'+
+        '<p style="margin:0 0 8px"><b>3.</b> Квартира № '+num+' возвращается в свободную реализацию.</p>'+
+        '<p style="margin:0 0 18px"><b>4.</b> Стороны взаимных претензий не имеют.</p>'+sig;
+    }
+    if(ct.type==='tristoron'){
+      return head('ТРЁХСТОРОННЕЕ СОГЛАШЕНИЕ','№ '+ct.number+' · уступка прав / перевод')+
+        '<p style="margin:0 0 12px"><b>ТОО «TT INVEST»</b> («Застройщик»), гр. <b>'+name+'</b> («Сторона 1») и гр. <b>__________________</b> («Сторона 2») заключили настоящее соглашение:</p>'+tbl+
+        '<p style="margin:0 0 8px"><b>1.</b> Сторона 1 уступает Стороне 2 права и обязанности по договору в отношении указанной квартиры с согласия Застройщика.</p>'+
+        '<p style="margin:0 0 8px"><b>2.</b> Сторона 2 принимает на себя обязательства по оплате остатка стоимости согласно графику рассрочки 0% / 12 мес.</p>'+
+        '<p style="margin:0 0 8px"><b>3.</b> Застройщик подтверждает согласие на перевод прав и переоформление квартиры на Сторону 2.</p>'+
+        '<p style="margin:0 0 18px"><b>4.</b> Соглашение составлено в трёх экземплярах — по одному для каждой стороны.</p>'+
+        '<div style="display:flex;justify-content:space-between;margin-top:40px;font-size:11.5px;gap:14px"><div style="flex:1"><div style="font-weight:700;margin-bottom:30px">Застройщик</div><div style="border-top:1px solid #888;padding-top:5px;color:#666">TT INVEST</div></div><div style="flex:1"><div style="font-weight:700;margin-bottom:30px">Сторона 1</div><div style="border-top:1px solid #888;padding-top:5px;color:#666">'+name+'</div></div><div style="flex:1"><div style="font-weight:700;margin-bottom:30px">Сторона 2</div><div style="border-top:1px solid #888;padding-top:5px;color:#666">________</div></div></div>';
+    }
+    // PDKP default
+    return head('ПРЕДВАРИТЕЛЬНЫЙ ДОГОВОР КУПЛИ-ПРОДАЖИ','№ '+ct.number+' · ЖК «TT CITY»')+
+      '<p style="margin:0 0 12px"><b>ТОО «TT INVEST»</b> («Продавец») и гр. <b>'+name+'</b> (тел. '+phone+', «Покупатель») заключили настоящий договор о нижеследующем:</p>'+
+      '<p style="margin:0 0 8px"><b>1. Предмет.</b> Продавец обязуется передать в собственность Покупателя квартиру:</p>'+tbl+
+      '<p style="margin:0 0 8px"><b>2. Цена и расчёты.</b> Полная стоимость — <b>'+total+'</b>. Оплата в рассрочку 0% сроком на 12 месяцев согласно графику (Приложение №1).</p>'+
+      '<p style="margin:0 0 8px"><b>3. Срок.</b> Основной договор купли-продажи заключается в течение 10 рабочих дней с момента полной оплаты.</p>'+
+      '<p style="margin:0 0 18px"><b>4. Прочее.</b> Договор составлен в двух экземплярах равной юридической силы.</p>'+sig;
+  }
+  /* ---------- render ---------- */
+  renderVals(){
+    const S=this.state, db=this.db;
+    const icons={
+      dashboard:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      sheet:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
+      deals:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>',
+      clients:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+      contracts:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+      reports:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+      settings:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.3 1a7 7 0 0 0-1.7-1l-.3-2.5h-4l-.3 2.5a7 7 0 0 0-1.7 1l-2.3-1-2 3.5 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.3-1a7 7 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7 7 0 0 0 1.7-1l2.3 1 2-3.5-2-1.5a7 7 0 0 0 .1-1z"/></svg>'
+    };
+    const labels={dashboard:'Дашборд',sheet:'Шахматка',deals:'Сделки',clients:'Клиенты',contracts:'Договоры',reports:'Отчёты',settings:'Настройки'};
+    const order=['dashboard','sheet','deals','clients','contracts','reports','settings'];
+    const go={}; order.forEach(rt=>go[rt]=()=>this.setState({route:rt,selUnit:null}));
+    const navAct='display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;border:none;background:linear-gradient(135deg,#f3ead6,#ede0c6);color:#8c6b3a;font-size:13.5px;font-weight:700;border-radius:11px;cursor:pointer;text-align:left';
+    const navIdle='display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;border:none;background:transparent;color:#7c7568;font-size:13.5px;font-weight:600;border-radius:11px;cursor:pointer;text-align:left';
+    const navItems=order.map(rt=>({key:rt,label:labels[rt],icon:icons[rt],go:go[rt],style:S.route===rt?navAct:navIdle,
+      badge:rt==='deals'&&db.deals.length>0,badgeVal:db.deals.length}));
+    const r={}; order.forEach(k=>r[k]=S.route===k);
+
+    const U=db.units;
+    const cnt=s=>U.filter(u=>u.status===s).length;
+    const k={total:U.length,free:cnt('free'),reserve:cnt('reserve'),barter:cnt('barter'),contract:cnt('contract'),sold:cnt('sold')};
+    const sumBy=fn=>U.filter(fn).reduce((a,u)=>a+u.total,0);
+    const soldSum=sumBy(u=>u.status==='sold'||u.status==='contract');
+    const pipeSum=sumBy(u=>u.status==='reserve'||u.status==='barter');
+    const freeSum=sumBy(u=>u.status==='free');
+    k.soldSumFmt=this.short(soldSum)+' ₸'; k.pipeSumFmt=this.short(pipeSum)+' ₸'; k.freeSumFmt=this.short(freeSum)+' ₸';
+    const inWork=k.reserve+k.barter+k.contract;
+    const sellThrough=Math.round(((k.sold+k.contract+k.reserve+k.barter)/k.total)*100);
+    const kpis=[
+      {l:'Всего квартир',v:k.total,s:'Блок 1: 152 · Блок 2: 171',c:'#23211d'},
+      {l:'Свободно',v:k.free,s:Math.round(k.free/k.total*100)+'% фонда',c:'#2e8b6b'},
+      {l:'В работе',v:inWork,s:'бронь + бартер + договор',c:'#c0892a'},
+      {l:'Реализовано',v:k.sold+k.contract,s:'продано / по договору',c:'#b5524a'},
+      {l:'Вовлечённость',v:sellThrough+'%',s:'фонда затронуто',c:'#a37f4c'}
+    ];
+    const statusBars=[
+      {label:'Свободно',count:k.free,color:'linear-gradient(90deg,#3f9a6f,#5cb389)'},
+      {label:'Бронь',count:k.reserve,color:'linear-gradient(90deg,#c0892a,#e0aa45)'},
+      {label:'Бартер',count:k.barter,color:'#6a5bd0'},
+      {label:'Договор / продано',count:k.contract+k.sold,color:'#b5524a'}
+    ].map(b=>({...b,pct:Math.round(b.count/k.total*100),w:Math.round(b.count/k.total*100)+'%'}));
+
+    const dealRow=d=>{const cl=this.client(d.clientId),u=d.unitId?this.unit(d.unitId):null;
+      return {id:d.id,clientName:cl?cl.name:'—',initials:this.initials(cl?cl.name:'?'),
+        unitLabel:u?('Блок '+u.block+' · кв. '+u.num+' · '+this.roomsLabel(u.rooms)):'Без квартиры (лид)',
+        totalFmt:this.money(d.total||(u?u.total:0)),stage:d.stage,source:d.source,
+        stageColor:this.stColor(d.stage),open:()=>this.setState({dealDetail:d.id,modal:'dealDetail'})};};
+    const recentDeals=[...db.deals].sort((a,b)=>b.createdAt-a.createdAt).slice(0,7).map(dealRow);
+
+    // SHEET
+    const blocks=['1','2'].map(b=>({id:b,free:U.filter(u=>u.block===b&&u.status==='free').length,select:()=>this.setState({block:b}),
+      style:(S.block===b?'padding:9px 18px;border-radius:100px;border:none;background:linear-gradient(135deg,#c2a06b,#a37f4c);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(163,127,76,.24)':'padding:9px 18px;border-radius:100px;border:1px solid #e0d8c6;background:#fff;color:#5f5a50;font-size:13px;font-weight:600;cursor:pointer')}));
+    const roomDefs=[['all','Все'],[0,'Студии'],[1,'1-комн.'],[2,'2-комн.'],[3,'3-комн.']];
+    const roomFilters=roomDefs.map(([v,l])=>({label:l,select:()=>this.setState({roomFilter:v}),
+      style:(S.roomFilter===v?'padding:7px 14px;border-radius:100px;border:1px solid #d9b878;background:#f5ebd6;color:#8c6b3a;font-size:12.5px;font-weight:700;cursor:pointer':'padding:7px 14px;border-radius:100px;border:1px solid #e2dac9;background:#fff;color:#7c7568;font-size:12.5px;font-weight:600;cursor:pointer')}));
+    let blockUnits=U.filter(u=>u.block===S.block);
+    if(S.roomFilter!=='all')blockUnits=blockUnits.filter(u=>u.rooms===S.roomFilter);
+    const legend=['free','reserve','barter','sold'].map(s=>{const m=this.statusMeta(s);return {label:m.label,bg:m.bg,bd:m.bd,count:U.filter(u=>u.block===S.block&&u.status===s).length};});
+    const floors=[...new Set(blockUnits.map(u=>u.floor))].sort((a,b)=>b-a);
+    const cellBase='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0px;width:66px;height:50px;border-radius:9px;cursor:pointer;transition:transform .1s;padding:2px';
+    const floorRows=floors.map(f=>({floorLabel:f,units:blockUnits.filter(u=>u.floor===f).sort((a,b)=>a.pos-b.pos).map(u=>{const m=this.statusMeta(u.status);
+      return {id:u.id,numShort:u.num,areaShort:u.area+'м',hasName:!!u.owner,nameShort:u.owner||'',
+        title:'Кв. '+u.num+' · '+this.roomsLabel(u.rooms)+' · '+u.area+'м² · '+this.money(u.total)+(u.owner?(' · '+u.owner):''),
+        cellStyle:cellBase+';background:'+m.bg+';border:1px solid '+m.bd+';color:'+m.fg,open:()=>this.setState({selUnit:u.id})};})}));
+    const sheetEmpty=blockUnits.length===0;
+
+    // KANBAN
+    const kanban=this.STAGES.map(s=>{const ds=db.deals.filter(d=>d.stage===s.k).map(d=>{const cl=this.client(d.clientId),u=d.unitId?this.unit(d.unitId):null;
+      return {id:d.id,clientName:cl?cl.name:'—',unitLabel:u?('кв. '+u.num+' · '+this.roomsLabel(u.rooms)):'Лид без квартиры',
+        totalFmt:this.money(d.total||(u?u.total:0)),source:d.source,
+        open:()=>this.setState({dealDetail:d.id,modal:'dealDetail'}),
+        prev:(e)=>{e&&e.stopPropagation();this.moveDeal(d.id,-1);},next:(e)=>{e&&e.stopPropagation();this.moveDeal(d.id,1);}};});
+      return {key:s.k,label:s.k,color:s.c,count:ds.length,deals:ds};});
+
+    // CLIENTS
+    const q=S.clientSearch.toLowerCase().trim();
+    let cl2=db.clients.map(c=>({...c,initials:this.initials(c.name),dealsCount:db.deals.filter(d=>d.clientId===c.id).length}));
+    if(q)cl2=cl2.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||'').toLowerCase().includes(q));
+    cl2.sort((a,b)=>b.dealsCount-a.dealsCount);
+    const clientRows=cl2; const clientsEmpty=cl2.length===0;
+
+    // CONTRACTS
+    const typeStyle={pdkp:['#f0e6d2','#a37f4c'],zadatok:['#fbf2dd','#b07d1e'],rastor:['#fae9e7','#b5524a'],tristoron:['#eeeafb','#6a5bd0']};
+    const contractRows=db.contracts.map(ct=>{const cl=this.client(ct.clientId),u=this.unit(ct.unitId);const ts=typeStyle[ct.type]||['#eee','#666'];
+      return {id:ct.id,number:ct.number,typeLabel:ct.typeLabel,typeBg:ts[0],typeFg:ts[1],clientName:cl?cl.name:'—',unitLabel:u?('Блок '+u.block+' · кв. '+u.num):'—',totalFmt:this.money(ct.total),
+        openView:()=>this.setState({doc:ct.id})};});
+    const contractsEmpty=db.contracts.length===0;
+
+    // REPORTS
+    const typeAreas=[[35.07,'Студия 35 м²'],[42,'1-комн. 42 м²'],[52.8,'2-комн. 52.8 м²'],[63.56,'2-комн. 63.6 м²'],[64.8,'2-комн. 64.8 м²'],[88.53,'3-комн. 88.5 м²']];
+    const reportRows=typeAreas.map(([a,label])=>{const arr=U.filter(u=>Math.abs(u.area-a)<0.5);const avg=arr.length?arr.reduce((x,u)=>x+u.priceM2,0)/arr.length:0;
+      return {label,total:arr.length,free:arr.filter(u=>u.status==='free').length,
+        reserve:arr.filter(u=>u.status==='reserve'||u.status==='barter').length,
+        sold:arr.filter(u=>u.status==='sold'||u.status==='contract').length,avgFmt:this.money(avg)};});
+    const totalStock=U.reduce((a,u)=>a+u.total,0);
+    const reportKpis=[
+      {l:'Стоимость фонда',v:this.short(totalStock)+' ₸',c:'#23211d'},
+      {l:'Реализовано',v:this.short(soldSum)+' ₸',c:'#a37f4c'},
+      {l:'Средний чек',v:this.short(totalStock/U.length)+' ₸',c:'#3f7fb0'},
+      {l:'Свободный остаток',v:this.short(freeSum)+' ₸',c:'#2e8b6b'}
+    ];
+
+    // SETTINGS
+    const priceLabels={'35':'Студия (35 м²)','42':'1-комн. (42 м²)','52':'2-комн. (52.8 м²)','63':'2-комн. (63.6 м²)','64':'2-комн. (64.8 м²)','88':'3-комн. (88.5 м²)'};
+    const priceRows=['35','42','52','63','64','88'].map(key=>({label:priceLabels[key],val:db.settings[key],
+      onChange:(e)=>{const v=parseInt(String(e.target.value).replace(/\D/g,''))||0;db.settings[key]=v;
+        U.forEach(u=>{const ak=u.area<=36?'35':u.area<=43?'42':u.area<=55?'52':u.area<64?'63':u.area<66?'64':'88';if(ak===key){u.priceM2=v;u.total=Math.round(u.area*v);}});
+        db.deals.forEach(d=>{if(d.unitId){const uu=this.unit(d.unitId);if(uu)d.total=uu.total;}});
+        this.persist();}}));
+
+    // SELECTED UNIT
+    let u=null;
+    if(S.selUnit){const uu=this.unit(S.selUnit); if(uu){const m=this.statusMeta(uu.status); const d=uu.dealId?this.deal(uu.dealId):null; const dc=d?this.client(d.clientId):null;
+      const im=this.insMeta(uu.insHours);
+      u={block:uu.block,floor:uu.floor,num:uu.num,roomsLabel:this.roomsLabel(uu.rooms),areaFmt:uu.area,priceM2Fmt:this.money(uu.priceM2),totalFmt:this.money(uu.total),
+        planImg:React.createElement('img',{src:this.planByArea(uu.area),alt:'Планировка',style:{width:'100%',display:'block',background:'#fff'}}),
+        statusLabel:m.label,badgeBg:m.bg,badgeFg:m.fg,badgeBd:m.bd,
+        hasOwner:!!uu.owner,ownerName:uu.owner||'',canDeal:uu.status==='free',hasDeal:!!d,
+        orient:uu.orient,insHours:uu.insHours,insLabel:im.label,insColor:im.color,insW:Math.min(100,Math.round(uu.insHours/7*100))+'%',
+        dealClient:dc?dc.name:'',dealStage:d?d.stage:'',openDeal:()=>this.setState({selUnit:null,dealDetail:d.id,modal:'dealDetail'}),
+        createDeal:()=>this.setState({selUnit:null,modal:'dealForm',dealForm:{unitId:uu.id,stage:'Бронь'}}),
+        printSheet:()=>this.printUnitSheet(uu),
+        setFree:()=>this.setUnitStatus(uu.id,'free'),setReserve:()=>this.setUnitStatus(uu.id,'reserve'),
+        setBarter:()=>this.setUnitStatus(uu.id,'barter'),setSold:()=>this.setUnitStatus(uu.id,'sold')};}}
+
+    // DEAL DETAIL
+    let dd=null;
+    if(S.dealDetail){const d=this.deal(S.dealDetail); if(d){const cl=this.client(d.clientId),un=d.unitId?this.unit(d.unitId):null;
+      dd={clientName:cl?cl.name:'—',phone:cl?cl.phone:'',stage:d.stage,unitLabel:un?('Блок '+un.block+' · кв. '+un.num):'Без квартиры',
+        totalFmt:this.money(d.total||(un?un.total:0)),source:d.source,created:new Date(d.createdAt).toLocaleDateString('ru-RU'),
+        canContract:!!un,delete:()=>{if(confirm('Удалить сделку?'))this.delDeal(d.id);},
+        docTypes:this.DOCTYPES.map(t=>({label:t.label,make:()=>this.makeDoc(d.id,t.k)})),
+        stages:this.STAGES.map(s=>({label:s.k,set:()=>this.setStage(d.id,s.k),
+          style:(d.stage===s.k?'padding:8px 13px;border-radius:9px;border:1px solid '+s.c+';background:#f5ead6;color:'+s.c+';font-size:12.5px;font-weight:700;cursor:pointer':'padding:8px 13px;border-radius:9px;border:1px solid #e7dfce;background:#fff;color:#7c7568;font-size:12.5px;font-weight:600;cursor:pointer')}))};}}
+
+    // DOC VIEW
+    let dv=null;
+    if(S.doc){const ct=db.contracts.find(c=>c.id===S.doc); if(ct){dv={number:ct.number,typeLabel:ct.typeLabel,html:this.docHtml(ct)};this._curDoc=ct;}}
+
+    const head={
+      dashboard:{eyebrow:'Обзор продаж',title:'Дашборд'},
+      sheet:{eyebrow:'Фонд квартир',title:'Шахматка · Блок '+S.block},
+      deals:{eyebrow:'Воронка',title:'Сделки'},
+      clients:{eyebrow:'База',title:'Клиенты'},
+      contracts:{eyebrow:'Документы',title:'Договоры'},
+      reports:{eyebrow:'Аналитика',title:'Отчёты'},
+      settings:{eyebrow:'Система',title:'Настройки'}
+    }[S.route];
+
+    return {
+      notAuthed:!S.authed, authed:S.authed, loginErr:S.loginErr,
+      doLogin:(e)=>{e.preventDefault();const v=(document.getElementById('login_pin')||{}).value||'';
+        if(v===this.PIN){try{sessionStorage.setItem('ttcity_auth','1');}catch(e){}this.setState({authed:true,loginErr:false});}
+        else this.setState({loginErr:true});},
+      doLogout:()=>{try{sessionStorage.removeItem('ttcity_auth');}catch(e){}this.setState({authed:false});},
+      navItems, r, head, k, kpis, statusBars, recentDeals,
+      blocks, roomFilters, legend, floorRows, sheetEmpty, kanban,
+      clientSearch:S.clientSearch, onClientSearch:(e)=>this.setState({clientSearch:e.target.value}), clientRows, clientsEmpty,
+      contractRows, contractsEmpty, reportRows, reportKpis, priceRows,
+      unitOpen:!!u, u, closeUnit:()=>this.setState({selUnit:null}),
+      dealFormOpen:S.modal==='dealForm', dealFormUnit:(()=>{if(S.dealForm&&S.dealForm.unitId){const x=this.unit(S.dealForm.unitId);return x?('Бронь кв. '+x.num+' · '+this.roomsLabel(x.rooms)+' · '+this.money(x.total)):'';}return 'Лид без привязки к квартире';})(),
+      clientFormOpen:S.modal==='client',
+      dealDetailOpen:S.modal==='dealDetail'&&!!dd, dd,
+      docOpen:!!dv, dv, closeDoc:()=>this.setState({doc:null}), printDoc:()=>this.printDoc(),
+      closeModal:()=>this.setState({modal:null,dealForm:null,dealDetail:null}), stop:(e)=>e.stopPropagation(),
+      newDeal:()=>this.setState({modal:'dealForm',dealForm:{unitId:null,stage:'Лид'}}),
+      newClient:()=>this.setState({modal:'client'}),
+      saveDeal:()=>this.saveDealForm(), saveClient:()=>this.saveClientForm(),
+      exportJSON:()=>this.exportJSON(), importJSON:(e)=>this.importJSON(e),
+      reseed:()=>{if(confirm('Сбросить к реальной шахматке TT CITY? Текущие изменения и документы будут удалены.')){this.db=this.seed();this.save();this.setState({route:'sheet',selUnit:null,block:'1'});}},
+      clearAll:()=>{if(confirm('Очистить всю базу?')){try{localStorage.removeItem(this.KEY);}catch(e){}this.db=this.load();this.setState({route:'dashboard'});}},
+      toastOpen:!!S.toast, toast:S.toast
+    };
+  }
+  saveDealForm(){
+    const g=id=>(document.getElementById(id)||{}).value||'';
+    const name=g('df_name').trim()||'Новый клиент', phone=g('df_phone').trim(), source=g('df_source'), stage=g('df_stage');
+    let cl=this.db.clients.find(c=>c.name.toLowerCase()===name.toLowerCase()&&phone&&c.phone===phone);
+    if(!cl){cl={id:'c'+Date.now(),name,phone,source,createdAt:Date.now()};this.db.clients.push(cl);}
+    const f=this.state.dealForm||{}; const u=f.unitId?this.unit(f.unitId):null;
+    const d={id:'d'+Date.now(),clientId:cl.id,unitId:f.unitId||null,stage,source,total:u?u.total:0,kind:'reserve',createdAt:Date.now()};
+    this.db.deals.unshift(d); if(u){u.dealId=d.id;u.owner=name;this.syncUnitStatus(d);}
+    this.setState({modal:null,dealForm:null,route:'deals'}); this.persist(); this.toast('Сделка создана');
+  }
+  saveClientForm(){
+    const g=id=>(document.getElementById(id)||{}).value||'';
+    const name=g('cf_name').trim(); if(!name){this.toast('Введите имя');return;}
+    this.db.clients.unshift({id:'c'+Date.now(),name,phone:g('cf_phone').trim(),source:g('cf_source'),createdAt:Date.now()});
+    this.setState({modal:null,route:'clients'}); this.persist(); this.toast('Клиент добавлен');
+  }
+  exportJSON(){const blob=new Blob([JSON.stringify(this.db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ttcity-crm-backup.json';a.click();URL.revokeObjectURL(a.href);}
+  importJSON(e){const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d&&d.units){this.db=d;this.save();this.forceUpdate();this.toast('База импортирована');}else this.toast('Неверный файл');}catch(err){this.toast('Ошибка чтения файла');}};rd.readAsText(f);}
+  printWindow(title,bodyHtml){
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Georgia,"Times New Roman",serif;color:#1a1a1a;max-width:780px;margin:22px auto;padding:0 38px;line-height:1.7;font-size:13.5px}h1{font-size:17px;text-align:center}table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:7px 10px;border:1px solid #ccc}@media print{body{margin:0}}</style></head><body>'+bodyHtml+'</body></html>';
+    const w=window.open('','_blank'); if(!w){this.toast('Разрешите всплывающие окна');return;}
+    w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch(e){}},400);
+  }
+  printDoc(){ if(this._curDoc)this.printWindow(this._curDoc.number,this.docHtml(this._curDoc)); }
+  printUnitSheet(u){
+    const im=this.insMeta(u.insHours);
+    const body='<h1>КВАРТИРНЫЙ ЛИСТ · ЖК «TT CITY»</h1>'+
+      '<div style="text-align:center;color:#666;margin-bottom:18px">Блок '+u.block+' · '+u.floor+' этаж · Квартира № '+u.num+'</div>'+
+      '<img src="'+this.planByArea(u.area)+'" style="display:block;max-width:380px;margin:0 auto 18px"/>'+
+      '<table><tr><td style="color:#666;width:45%">Комнатность</td><td style="font-weight:700">'+this.roomsLabel(u.rooms)+'</td></tr>'+
+      '<tr><td style="color:#666">Общая площадь</td><td style="font-weight:700">'+u.area+' м²</td></tr>'+
+      '<tr><td style="color:#666">Ориентация окон</td><td style="font-weight:700">'+u.orient+'</td></tr>'+
+      '<tr><td style="color:#666">Инсоляция</td><td style="font-weight:700">'+u.insHours+' ч/сут · '+im.label+'</td></tr>'+
+      '<tr><td style="color:#666">Цена за 1 м²</td><td style="font-weight:700">'+this.money(u.priceM2)+'</td></tr>'+
+      '<tr><td style="color:#666">Полная стоимость</td><td style="font-weight:800;font-size:15px">'+this.money(u.total)+'</td></tr>'+
+      '<tr><td style="color:#666">Условия</td><td style="font-weight:700">Рассрочка 0% / 12 месяцев</td></tr></table>'+
+      '<p style="color:#666;font-size:12px;margin-top:18px">ТОО «TT INVEST» · г. Астана, ул. Ахмета Байтурсынова · ttinvest.kz</p>';
+    this.printWindow('Квартира '+u.num,body);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f4f1ea;color:#1c1b18;font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+</style>
+</helmet>
+
+<div style="position:relative;overflow:hidden">
+
+<header style="position:relative;max-width:1140px;margin:0 auto;padding:60px 32px 30px">
+<div style="display:flex;align-items:center;gap:13px;margin-bottom:26px">
+<img src="assets/logo-gold.png" alt="TT" style="width:40px;height:40px;object-fit:contain"/>
+<div style="font-weight:800;font-size:15px;letter-spacing:-.01em">TT INVEST<span style="color:#a9a08e;font-weight:600"> · ЖК TT CITY</span></div>
+<div style="margin-left:auto;display:flex;gap:8px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3f8a5b;border:1px solid #bfe0cb;border-radius:30px;padding:7px 14px;background:#eef7f1">{{ doneN }} готово</div>
+<div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a9854c;border:1px solid #e3d4ad;border-radius:30px;padding:7px 14px;background:#fbf6ec">{{ planN }} в плане</div>
+</div>
+</div>
+<div style="color:#a9854c;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px">30 жёстких бустов</div>
+<h1 style="font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0 0 16px;max-width:880px">Дорожная карта до полноценной CRM</h1>
+<p style="font-size:18px;color:#6f6a5e;max-width:720px;margin:0 0 14px">Конкретные доработки, которые превращают систему в рабочую площадку отдела продаж застройщика — на уровне Bitrix/Profitbase, но своё и заточенное под ЖК.</p>
+</header>
+
+<section style="position:relative;max-width:1140px;margin:0 auto;padding:10px 32px 80px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+<div style="margin-top:36px">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px">
+<div style="font-size:22px;font-weight:800;color:#a9854c;letter-spacing:-.02em">{{ g.no }}</div>
+<h3 style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0">{{ g.title }}</h3>
+<div style="flex:1;height:1px;background:#e4ddd0"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px">
+<sc-for list="{{ g.items }}" as="b" hint-placeholder-count="6">
+<div style="background:#fff;border:1px solid {{ b.bd }};border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div style="font-size:13px;font-weight:800;color:#cdbf9f;flex:none;padding-top:2px;min-width:24px">{{ b.n }}</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between">
+<div style="font-size:15px;font-weight:700;color:#1c1b18;letter-spacing:-.01em">{{ b.t }}</div>
+<span style="flex:none;font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;background:{{ b.tagBg }};color:{{ b.tagFg }}">{{ b.tag }}</span>
+</div>
+<div style="font-size:13px;color:#8a8273;margin-top:5px;line-height:1.45">{{ b.d }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const D='done',P='plan',W='wip';
+    const raw=[
+      ['01','Шахматка и квартиры',[
+        ['Карточка квартиры как страница','Открывается полноценным окном: большая планировка, инсоляция, характеристики, статус, сделка, действия',D],
+        ['Редактирование квартиры','Площадь, цена за м², статус — меняются вручную, стоимость пересчитывается',D],
+        ['Управление планировками','Площадь → план; добавление/удаление планировочных решений',D],
+        ['Дома и блоки','Добавить/убрать дом, блок, этажность — шахматка перестраивается',D],
+        ['Импорт шахматки из Excel','Массовая загрузка остатков и цен одним файлом',P],
+        ['Динамическое ценообразование','Авто-наценка по этажу, виду, инсоляции, стадии стройки',P],
+        ['История цен квартиры','Когда и почему менялась цена — лог по каждому объекту',P],
+        ['Паркинг и кладовые','Отдельная шахматка мест со своими договорами',P]
+      ]],
+      ['02','Сделки и воронка',[
+        ['Перетаскивание доски мышкой','Тащишь канбан рукой — не бегунком (drag-to-pan)',D],
+        ['Карточка сделки 360°','Таймлайн, задачи, заметки, быстрые действия, график платежей',D],
+        ['Воронка по этапам','Лид → Показ → Бронь → ПДКП → Оплата → Закрыта',D],
+        ['Перетаскивание карточек между этапами','Drag&drop самой сделки в новую колонку',P],
+        ['Таймер брони','Бронь сгорает через N часов, квартира авто-возврат в продажу',P],
+        ['Причины отказа','Справочник + аналитика потерь',P],
+        ['Контроль дублей лида','Один телефон — одна карточка',P]
+      ]],
+      ['03','Клиенты и связь',[
+        ['Карточка клиента 360°','Все сделки, договоры, платежи, задачи, контакты в одном окне',D],
+        ['WUZZAP-инбокс','Раздел переписки вместо WhatsApp, статус подключения, QR',D],
+        ['WUZZAP-шлюз (свой сервер)','Реальная отправка/приём через свой шлюз, без платных API',W],
+        ['Поиск по клиентам','Мгновенный фильтр по имени и телефону',D],
+        ['Лид из переписки','Из чата WUZZAP — в сделку одним кликом',D],
+        ['Телефония','Звонок из карточки, запись, карточка при входящем',P],
+        ['Авто-захват лидов','Instagram, Krisha, сайт — заявка сразу в воронку',P]
+      ]],
+      ['04','Документы и финансы',[
+        ['7 типов договоров','ПДКП, задаток, паркинг, кладовые, коммерция, рассрочка, доп.соглашение — реальные тексты',D],
+        ['Автозаполнение договоров','Реквизиты клиента и квартиры подставляются, сумма прописью',D],
+        ['График платежей 0%','Рассрочка ПВ + 12 мес., отметка оплаты, просрочки',D],
+        ['Долговая ведомость','Кто сколько внёс и должен, KPI и просрочки',D],
+        ['ЭЦП (NCALayer)','Онлайн-подписание договоров по-казахстански',P],
+        ['Kaspi QR / приём оплат','Платёж по сделке внутри CRM',P],
+        ['Обмен с 1С','CommerceML: сделки, платежи, остатки',P]
+      ]],
+      ['05','Платформа, роли, доступ',[
+        ['Роли: админ / РОП / менеджер / бухгалтер','Вход под ролью, права на разделы и поля',D],
+        ['Журнал действий','Кто что менял — неизменяемый аудит',D],
+        ['Мой день: задачи','Просрочено / сегодня / предстоит, лента активности',D],
+        ['Общий сервер','Единая база на отдел с разных компьютеров (вместо браузера)',W]
+      ]]
+    ];
+    const tagMeta={done:['Готово','#dff0e4','#2f8050','#cfe8d8'],wip:['В работе','#fdf2dd','#b87d20','#eccf95'],plan:['В плане','#eee9df','#8a8273','#ebe5da']};
+    let n=0,doneN=0,planN=0;
+    const groups=raw.map(gr=>({no:gr[0],title:gr[1],items:gr[2].map(it=>{n++;const tg=it[2];if(tg===D)doneN++;else planN++;const m=tagMeta[tg];return {n:String(n).padStart(2,'0'),t:it[0],d:it[1],tag:m[0],tagBg:m[1],tagFg:m[2],bd:m[3]};})}));
+    return {groups,doneN,planN};
+  }
+}
+</script>
+</body>
+</html>
